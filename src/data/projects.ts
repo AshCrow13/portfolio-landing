@@ -31,7 +31,7 @@ export const PROJECTS: ProjectItem[] = [
     tier: 1,
     repoName: 'AgoraCampus',
     repoUrl: 'https://github.com/AshCrow13/AgoraCampus',
-    image: '/images/projects/agoracampus.svg',
+    image: '/images/projects/agoracampus.png',
     stack: ['NestJS 11', 'React 19', 'Prisma 6', 'PostgreSQL 16', 'BullMQ / Redis', 'Socket.IO', 'MinIO S3', 'pnpm Monorepo'],
     highlightMetric: {
       es: 'Multi-tenant RBAC + Voto Secreto SHA-256',
@@ -47,7 +47,7 @@ export const PROJECTS: ProjectItem[] = [
           'Asambleas en tiempo real con códigos QR rotativos firmados con HMAC-SHA256, validación timingSafeEqual y barra de quórum viva por Socket.IO.',
           'Monorepo pnpm con contratos Zod compartidos (@agora/shared), colas BullMQ para cierre programado de elecciones y pipeline CI completo.'
         ],
-        imageAlt: 'Diagrama de arquitectura multi-tenant y flujo de voto secreto de AgoraCampus'
+        imageAlt: 'Captura real del panel de AgoraCampus mostrando analítica multi-tenant, quórum y métricas del Centro de Estudiantes'
       },
       en: {
         tagline: 'Multi-tenant SaaS platform for university Student Council governance, elections, and live assemblies.',
@@ -58,7 +58,7 @@ export const PROJECTS: ProjectItem[] = [
           'Real-time assemblies using HMAC-SHA256 rotating QR tokens, timingSafeEqual verification, and live tenant-scoped quorum updates via Socket.IO.',
           'pnpm monorepo with shared Zod contracts (@agora/shared), BullMQ scheduled election closing jobs, and full GitHub Actions CI.'
         ],
-        imageAlt: 'AgoraCampus multi-tenant architecture and secret ballot pipeline diagram'
+        imageAlt: 'Real screenshot of AgoraCampus dashboard showing multi-tenant analytics, quorum, and Student Council metrics'
       }
     }
   },
