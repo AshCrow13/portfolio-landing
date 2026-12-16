@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <pattern id="grid-ivl" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#18181B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="450" fill="#09090B"/>
+  <rect width="800" height="450" fill="url(#grid-ivl)"/>
+
+  <!-- Header -->
+  <rect x="28" y="24" width="744" height="40" rx="8" fill="#111114" stroke="#27272A"/>
+  <circle cx="48" cy="44" r="5" fill="#10B981"/>
+  <text x="64" y="48" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">INDUSTRIAL-VISION-LAB // 6 MATCHERS × 9 PERTURBATIONS</text>
+  <text x="614" y="48" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">@register_matcher</text>
+
+  <!-- Chart Area -->
+  <rect x="28" y="84" width="466" height="338" rx="10" fill="#111114" stroke="#27272A"/>
+  <text x="48" y="112" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">REPRODUCIBLE BENCHMARK MATRIX (TOP-1 ACCURACY PROFILE)</text>
+
+  <!-- Bars -->
+  <text x="48" y="156" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">hybrid (SIFT+Hu)</text>
+  <rect x="194" y="143" width="260" height="18" rx="4" fill="#10B981"/>
+  <text x="462" y="156" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">100%</text>
+
+  <text x="48" y="198" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">sift + ransac</text>
+  <rect x="194" y="185" width="234" height="18" rx="4" fill="#06B6D4"/>
+
+  <text x="48" y="240" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">hu_moments</text>
+  <rect x="194" y="227" width="196" height="18" rx="4" fill="#0E7490"/>
+
+  <text x="48" y="282" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">orb + ransac</text>
+  <rect x="194" y="269" width="168" height="18" rx="4" fill="#3F3F46"/>
+
+  <text x="48" y="324" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">histogram (64b)</text>
+  <rect x="194" y="311" width="118" height="18" rx="4" fill="#27272A"/>
+
+  <text x="48" y="366" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">template</text>
+  <rect x="194" y="353" width="84" height="18" rx="4" fill="#27272A"/>
+
+  <text x="48" y="402" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">* Schematic representation of benchmark runner output (CSV / JSON / PNG)</text>
+
+  <!-- Right Perturbations & CLI -->
+  <rect x="514" y="84" width="258" height="338" rx="10" fill="#111114" stroke="#27272A"/>
+  <text x="532" y="112" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">9 PERTURBATION SCENARIOS</text>
+
+  <rect x="532" y="130" width="222" height="162" rx="8" fill="#09090B" stroke="#27272A"/>
+  <text x="546" y="152" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• identity</text>
+  <text x="546" y="170" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• rot_20 / rot_90 / rot_180</text>
+  <text x="546" y="188" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• rot_45_scale_85</text>
+  <text x="546" y="206" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• scale_75</text>
+  <text x="546" y="224" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• brightness_noise</text>
+  <text x="546" y="242" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• gaussian_blur</text>
+  <text x="546" y="260" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">• partial_occlusion</text>
+  <text x="546" y="280" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">CLI: vision-lab benchmark</text>
+
+  <rect x="532" y="308" width="222" height="94" rx="8" fill="#10B981" fill-opacity="0.08" stroke="#10B981" stroke-opacity="0.35"/>
+  <text x="546" y="332" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Plugin Architecture</text>
+  <text x="546" y="352" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Ready for ONNX / CLIP /</text>
+  <text x="546" y="368" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">MobileNet via BaseMatcher</text>
+  <text x="546" y="388" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Python 3.11 • uv • Pytest</text>
+</svg>

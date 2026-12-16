@@ -1,0 +1,72 @@
+---
+import { SITE_CONFIG, type Locale } from '../data/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const hero = SITE_CONFIG.hero[lang];
+---
+
+<section class="relative overflow-hidden border-b border-zinc-800/80 bg-engineering-grid">
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 -top-24 h-72 bg-gradient-to-b from-emerald-500/10 via-cyan-500/5 to-transparent blur-3xl"
+  ></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="max-w-3xl">
+      <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-[#111114]/90 px-3.5 py-1.5 font-mono text-xs text-emerald-300">
+        <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+        <span>{hero.badge}</span>
+      </div>
+
+      <p class="mb-2 font-mono text-sm font-medium tracking-wide text-cyan-400">
+        {SITE_CONFIG.author.name} · {SITE_CONFIG.author.role}
+      </p>
+
+      <h1 class="text-4xl font-bold tracking-tight text-zinc-50 sm:text-5xl lg:text-6xl">
+        {hero.headline}
+      </h1>
+
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+        {hero.subheadline}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="#flagship"
+          class="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+        >
+          <span>{hero.primaryCta}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+
+        <a
+          href={SITE_CONFIG.author.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-[#111114] px-5 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-700 hover:bg-zinc-900"
+        >
+          <span>{hero.secondaryCta}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        hero.metrics.map((metric) => (
+          <div class="rounded-xl border border-zinc-800/80 bg-[#111114]/95 p-5">
+            <div class="font-mono text-2xl font-bold tracking-tight text-emerald-400">
+              {metric.value}
+            </div>
+            <div class="mt-1 text-sm font-semibold text-zinc-100">{metric.label}</div>
+            <div class="mt-1 text-xs leading-relaxed text-zinc-400">{metric.detail}</div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

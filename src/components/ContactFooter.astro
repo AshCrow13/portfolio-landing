@@ -1,0 +1,74 @@
+---
+import { SITE_CONFIG, type Locale } from '../data/site';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = SITE_CONFIG.sections[lang];
+const { author } = SITE_CONFIG;
+---
+
+<section id="contact" class="py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border border-zinc-800/80 bg-[#111114] p-8 sm:p-12">
+      <div class="max-w-2xl">
+        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
+          {copy.contactEyebrow}
+        </p>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
+          {copy.contactTitle}
+        </h2>
+        <p class="mt-3 text-base text-zinc-400">
+          {copy.contactDescription}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href={author.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
+          >
+            <span>{copy.contactGithubCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a
+            href={`mailto:${author.email}`}
+            class="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-[#09090B] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-zinc-50"
+          >
+            <span>{copy.contactEmailCta}</span>
+            <span class="font-mono text-xs text-zinc-400">({author.email})</span>
+          </a>
+
+          <a
+            href={author.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-[#09090B] px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100"
+          >
+            <span>{copy.contactLinkedinCta}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        {author.isContactPlaceholder && (
+          <p class="mt-5 font-mono text-xs text-zinc-500">
+            * {copy.contactPlaceholderNote}
+          </p>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-zinc-800/80 bg-[#09090B] py-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+    <p class="font-mono">
+      © 2026 {author.name} ({author.handle}) — {author.location}. {copy.footerRights}
+    </p>
+    <p class="font-mono text-zinc-400">{copy.footerBuiltWith}</p>
+  </div>
+</footer>

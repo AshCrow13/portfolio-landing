@@ -1,0 +1,83 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG, type Locale } from '../data/site';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, description, noindex = false } = Astro.props;
+const seo = SITE_CONFIG.seo[lang];
+const nav = SITE_CONFIG.nav[lang];
+const pageTitle = title ?? seo.title;
+const pageDescription = description ?? seo.description;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://ashcrow13.github.io';
+const canonicalPath = lang === 'es' ? '/' : '/en/';
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const esUrl = `${siteOrigin}/`;
+const enUrl = `${siteOrigin}/en/`;
+const ogImageUrl = `${siteOrigin}${seo.ogImage}`;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE_CONFIG.author.name,
+  alternateName: SITE_CONFIG.author.handle,
+  jobTitle: SITE_CONFIG.author.role,
+  url: siteOrigin,
+  sameAs: [SITE_CONFIG.author.githubUrl],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Concepción',
+    addressRegion: 'Biobío',
+    addressCountry: 'CL'
+  }
+};
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CL' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CL'} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="min-h-screen bg-[#09090B] text-zinc-100 antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-emerald-500/60 focus:bg-zinc-950 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-emerald-300 focus:outline-none"
+    >
+      {nav.skipToContent}
+    </a>
+    <slot />
+  </body>
+</html>
