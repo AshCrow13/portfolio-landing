@@ -106,3 +106,51 @@ test('All local images referenced in public/ exist on disk', () => {
     }
   }
 });
+
+test('No orphan assets exist in public/images/projects/', () => {
+  const projectsDir = path.join(PUBLIC_DIR, 'images', 'projects');
+  const filesOnDisk = fs.readdirSync(projectsDir).map((file) => `/images/projects/${file}`);
+  const referenced = new Set();
+
+  for (const project of PROJECTS) {
+    if (typeof project.image === 'string') {
+      referenced.add(project.image);
+    } else {
+      referenced.add(project.image.es);
+      referenced.add(project.image.en);
+    }
+  }
+
+  const orphans = filesOnDisk.filter((filePath) => !referenced.has(filePath));
+  assert.deepEqual(orphans, [], `Orphan assets found in public/images/projects/: ${orphans.join(', ')}`);
+});
+
+test('Built dist HTML files exist, respect base /portfolio-landing/, and 404 omits canonical', () => {
+  const distDir = path.join(ROOT_DIR, 'dist');
+  const indexHtmlPath = path.join(distDir, 'index.html');
+  const enIndexHtmlPath = path.join(distDir, 'en', 'index.html');
+  const notFoundHtmlPath = path.join(distDir, '404.html');
+
+  assert.equal(fs.existsSync(indexHtmlPath), true, 'Missing dist/index.html');
+  assert.equal(fs.existsSync(enIndexHtmlPath), true, 'Missing dist/en/index.html');
+  assert.equal(fs.existsSync(notFoundHtmlPath), true, 'Missing dist/404.html');
+
+  const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+  const enIndexHtml = fs.readFileSync(enIndexHtmlPath, 'utf8');
+  const notFoundHtml = fs.readFileSync(notFoundHtmlPath, 'utf8');
+
+  assert.match(indexHtml, /href="\/portfolio-landing\/favicon\.svg"/);
+  assert.match(indexHtml, /href="\/portfolio-landing\/en\/"/);
+  assert.match(indexHtml, /src="\/portfolio-landing\/images\/projects\//);
+  assert.match(indexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/"/);
+
+  assert.match(enIndexHtml, /href="\/portfolio-landing\/"/);
+  assert.match(enIndexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/en\/"/);
+
+  assert.match(notFoundHtml, /name="robots" content="noindex, nofollow"/);
+  assert.match(notFoundHtml, /href="\/portfolio-landing\/"/);
+  assert.match(notFoundHtml, /href="\/portfolio-landing\/en\/"/);
+  assert.equal(notFoundHtml.includes('rel="canonical"'), false, '404.html must not include rel="canonical"');
+  assert.equal(notFoundHtml.includes('hreflang='), false, '404.html must not include hreflang');
+  assert.equal(notFoundHtml.includes('property="og:url"'), false, '404.html must not include og:url');
+});

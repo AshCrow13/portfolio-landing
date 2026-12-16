@@ -31,17 +31,21 @@ portfolio-landing/
 └── tests/portfolio.test.mjs
 ```
 
-## Personalización antes de publicar
+## Configuración y despliegue
 
-Actualiza tu correo y URL real de LinkedIn en `src/data/site.ts` (`SITE_CONFIG.author`) y marca `isContactPlaceholder: false`. Cuando despliegues demos en vivo de tus proyectos, agrega `liveDemoUrl` en `src/data/projects.ts` para activar automáticamente el botón de demo.
+El proyecto está configurado con `base: '/portfolio-landing/'` en `astro.config.mjs` para servir correctamente bajo GitHub Pages (`https://ashcrow13.github.io/portfolio-landing/`).
+
+Cuando despliegues demos en vivo de tus proyectos, agrega `liveDemoUrl` en `src/data/projects.ts` para activar automáticamente el botón de demo.
 
 ## Comandos
 
 ```bash
 npm install
-npm run check
+ASTRO_TELEMETRY_DISABLED=1 npm run dev
+ASTRO_TELEMETRY_DISABLED=1 npm run check
+ASTRO_TELEMETRY_DISABLED=1 npm run build
+ASTRO_TELEMETRY_DISABLED=1 npm run preview
 npm test
-npm run build
 ```
 
 ## Licencia

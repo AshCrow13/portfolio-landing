@@ -34,38 +34,14 @@ const { author } = SITE_CONFIG;
             <span>{copy.contactGithubCta}</span>
             <span aria-hidden="true">↗</span>
           </a>
-
-          <a
-            href={`mailto:${author.email}`}
-            class="inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-[#09090B] px-5 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500 hover:text-zinc-50"
-          >
-            <span>{copy.contactEmailCta}</span>
-            <span class="font-mono text-xs text-zinc-400">({author.email})</span>
-          </a>
-
-          <a
-            href={author.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-[#09090B] px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100"
-          >
-            <span>{copy.contactLinkedinCta}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
-
-        {author.isContactPlaceholder && (
-          <p class="mt-5 font-mono text-xs text-zinc-500">
-            * {copy.contactPlaceholderNote}
-          </p>
-        )}
       </div>
     </div>
   </div>
 </section>
 
 <footer class="border-t border-zinc-800/80 bg-[#09090B] py-8">
-  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center sm:px-6 lg:px-8">
     <p class="font-mono">
       © 2026 {author.name} ({author.handle}) — {author.location}. {copy.footerRights}
     </p>

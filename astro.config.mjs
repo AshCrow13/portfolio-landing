@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://ashcrow13.github.io',
+  base: '/portfolio-landing/',
   vite: {
     plugins: [tailwindcss()]
   }

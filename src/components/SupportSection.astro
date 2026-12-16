@@ -1,6 +1,7 @@
 ---
 import { TIER_2_PROJECTS } from '../data/projects';
 import { SITE_CONFIG, type Locale } from '../data/site';
+import { withBase } from '../utils/url';
 
 interface Props {
   lang: Locale;
@@ -36,11 +37,13 @@ const copy = SITE_CONFIG.sections[lang];
               <div>
                 <div class="border-b border-zinc-800/80 bg-[#09090B] p-4">
                   <img
-                    src={imageSrc}
+                    src={withBase(imageSrc)}
                     alt={localized.imageAlt}
+                    width="1280"
+                    height="720"
                     loading="lazy"
                     decoding="async"
-                    class="h-48 w-full rounded-lg border border-zinc-800/70 object-contain bg-[#09090B]"
+                    class="aspect-video h-48 w-full rounded-lg border border-zinc-800/70 bg-[#09090B] object-contain"
                   />
                 </div>
 

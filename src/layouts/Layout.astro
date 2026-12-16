@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE_CONFIG, type Locale } from '../data/site';
+import { withBase } from '../utils/url';
 
 interface Props {
   lang: Locale;
@@ -17,10 +18,10 @@ const pageDescription = description ?? seo.description;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://ashcrow13.github.io';
 const canonicalPath = lang === 'es' ? '/' : '/en/';
-const canonicalUrl = `${siteOrigin}${canonicalPath}`;
-const esUrl = `${siteOrigin}/`;
-const enUrl = `${siteOrigin}/en/`;
-const ogImageUrl = `${siteOrigin}${seo.ogImage}`;
+const canonicalUrl = `${siteOrigin}${withBase(canonicalPath)}`;
+const esUrl = `${siteOrigin}${withBase('/')}`;
+const enUrl = `${siteOrigin}${withBase('/en/')}`;
+const ogImageUrl = `${siteOrigin}${withBase(seo.ogImage)}`;
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -28,7 +29,7 @@ const personSchema = {
   name: SITE_CONFIG.author.name,
   alternateName: SITE_CONFIG.author.handle,
   jobTitle: SITE_CONFIG.author.role,
-  url: siteOrigin,
+  url: esUrl,
   sameAs: [SITE_CONFIG.author.githubUrl],
   address: {
     '@type': 'PostalAddress',
@@ -48,17 +49,23 @@ const personSchema = {
     <meta name="description" content={pageDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="es" href={esUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <link rel="alternate" hreflang="es" href={esUrl} />
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="x-default" href={esUrl} />
+        </>
+      )
+    }
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={canonicalUrl} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={lang === 'es' ? 'es_CL' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CL'} />

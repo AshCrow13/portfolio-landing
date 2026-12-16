@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { withBase } from '../utils/url';
 ---
 
 <Layout lang="es" title="404 — Ruta no encontrada | Omar Castro González" noindex={true}>
@@ -15,13 +16,13 @@ import Layout from '../layouts/Layout.astro';
 
       <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
         <a
-          href="/"
+          href={withBase('/')}
           class="inline-flex items-center rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
         >
           Ir al inicio (ES)
         </a>
         <a
-          href="/en/"
+          href={withBase('/en/')}
           class="inline-flex items-center rounded-lg border border-zinc-700 bg-[#09090B] px-4 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-zinc-500"
         >
           Go to Home (EN)

@@ -21,11 +21,6 @@ export interface SiteConfig {
     role: string;
     location: string;
     githubUrl: string;
-    // PERSONALIZACIÓN: Reemplaza con tu correo real antes de desplegar
-    email: string;
-    // PERSONALIZACIÓN: Reemplaza con tu URL real de LinkedIn antes de desplegar
-    linkedinUrl: string;
-    isContactPlaceholder: boolean;
   };
   seo: Record<
     Locale,
@@ -78,9 +73,6 @@ export interface SiteConfig {
       contactTitle: string;
       contactDescription: string;
       contactGithubCta: string;
-      contactEmailCta: string;
-      contactLinkedinCta: string;
-      contactPlaceholderNote: string;
       footerRights: string;
       footerBuiltWith: string;
     }
@@ -94,24 +86,20 @@ export const SITE_CONFIG: SiteConfig = {
     handle: 'AshCrow13',
     role: 'Full-Stack & Software Engineer',
     location: 'Concepción, Chile',
-    githubUrl: 'https://github.com/AshCrow13',
-    // TODO: Personalizar con correo y LinkedIn definitivos
-    email: 'contacto@ashcrow13.dev',
-    linkedinUrl: 'https://www.linkedin.com/in/ashcrow13',
-    isContactPlaceholder: true
+    githubUrl: 'https://github.com/AshCrow13'
   },
   seo: {
     es: {
       title: 'Omar Castro González (AshCrow13) — Full-Stack & Software Engineer',
       description:
         'Portafolio de ingeniería de software de Omar Castro González en Concepción, Chile. Sistemas SaaS multi-tenant, apps offline-first, visión artificial industrial y extensiones Web.',
-      ogImage: '/images/projects/servicios-limpieza.png'
+      ogImage: '/images/og-cover.png'
     },
     en: {
       title: 'Omar Castro González (AshCrow13) — Full-Stack & Software Engineer',
       description:
         'Software engineering portfolio of Omar Castro González based in Concepción, Chile. Multi-tenant SaaS platforms, offline-first mobile apps, industrial computer vision, and browser extensions.',
-      ogImage: '/images/projects/servicios-limpieza.png'
+      ogImage: '/images/og-cover.png'
     }
   },
   nav: {
@@ -219,10 +207,6 @@ export const SITE_CONFIG: SiteConfig = {
       contactDescription:
         'Abierto a oportunidades Full-Stack, Backend/Frontend con TypeScript o proyectos de Visión Artificial aplicada.',
       contactGithubCta: 'GitHub (@AshCrow13)',
-      contactEmailCta: 'Enviar correo',
-      contactLinkedinCta: 'LinkedIn',
-      contactPlaceholderNote:
-        'Nota de configuración: actualiza email y LinkedIn en src/data/site.ts antes de publicar.',
       footerRights: 'Todos los derechos reservados.',
       footerBuiltWith: 'Construido con Astro + Tailwind CSS v4 + TypeScript strict.'
     },
@@ -248,10 +232,6 @@ export const SITE_CONFIG: SiteConfig = {
       contactDescription:
         'Open to Full-Stack, TypeScript Backend/Frontend engineering roles, or applied Computer Vision projects.',
       contactGithubCta: 'GitHub (@AshCrow13)',
-      contactEmailCta: 'Send Email',
-      contactLinkedinCta: 'LinkedIn',
-      contactPlaceholderNote:
-        'Config note: update placeholder email and LinkedIn in src/data/site.ts before deploying.',
       footerRights: 'All rights reserved.',
       footerBuiltWith: 'Built with Astro + Tailwind CSS v4 + strict TypeScript.'
     }

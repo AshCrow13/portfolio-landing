@@ -27,7 +27,7 @@
   <!-- Connectors -->
   <path d="M238 148 L294 148" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
   <path d="M238 184 L294 184" stroke="#06B6D4" stroke-width="2"/>
-  <text x="244" y="140" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">HTTPS</text>
+  <text x="244" y="140" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">HTTPS</text>
   <text x="248" y="176" fill="#06B6D4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">WS</text>
 
   <!-- API Layer -->
@@ -48,15 +48,15 @@
   <!-- Infra Stack -->
   <rect x="574" y="88" width="198" height="44" rx="8" fill="#111114" stroke="#27272A"/>
   <text x="590" y="108" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">PostgreSQL 16</text>
-  <text x="590" y="123" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Shared DB + Tenant Keys</text>
+  <text x="590" y="123" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Shared DB + Tenant Keys</text>
 
   <rect x="574" y="144" width="198" height="44" rx="8" fill="#111114" stroke="#27272A"/>
   <text x="590" y="164" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">Redis 7 + BullMQ</text>
-  <text x="590" y="179" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Election Close + Batch Mail</text>
+  <text x="590" y="179" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Election Close + Batch Mail</text>
 
   <rect x="574" y="200" width="198" height="44" rx="8" fill="#111114" stroke="#27272A"/>
   <text x="590" y="220" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">MinIO / S3 Storage</text>
-  <text x="590" y="235" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">SHA-256 Signed PDF Acts</text>
+  <text x="590" y="235" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">SHA-256 Signed PDF Acts</text>
 
   <!-- Bottom Secret Voting Flow Panel -->
   <rect x="28" y="268" width="744" height="156" rx="10" fill="#111114" stroke="#27272A"/>
@@ -65,15 +65,15 @@
   <rect x="48" y="314" width="198" height="86" rx="8" fill="#09090B" stroke="#27272A"/>
   <text x="64" y="338" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">1. VotingReceipt</text>
   <text x="64" y="358" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">studentId + electionId</text>
-  <text x="64" y="376" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Prevents double voting</text>
+  <text x="64" y="376" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Prevents double voting</text>
 
   <path d="M246 357 L294 357" stroke="#10B981" stroke-width="2"/>
-  <text x="255" y="348" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">NO FK</text>
+  <text x="255" y="348" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">NO FK</text>
 
   <rect x="294" y="314" width="214" height="86" rx="8" fill="#09090B" stroke="#10B981" stroke-opacity="0.45"/>
   <text x="310" y="338" fill="#06B6D4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">2. Anonymous Ballot</text>
   <text x="310" y="358" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">UUIDv4 + optionChoice</text>
-  <text x="310" y="376" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Zero identity / timestamp</text>
+  <text x="310" y="376" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Zero identity / timestamp</text>
 
   <path d="M508 357 L556 357" stroke="#06B6D4" stroke-width="2"/>
 

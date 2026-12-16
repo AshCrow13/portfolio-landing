@@ -37,19 +37,19 @@
   <line x1="190" y1="268" x2="233" y2="292" stroke="#06B6D4" stroke-opacity="0.5" stroke-width="1"/>
 
   <text x="58" y="148" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">CLASS: HEMBRA (CAVITY DETECTED)</text>
-  <text x="58" y="332" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">RETR_TREE + minAreaRect + Hu Moments</text>
+  <text x="58" y="332" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">RETR_TREE + minAreaRect + Hu Moments</text>
 
   <!-- Classification Pills -->
   <rect x="46" y="358" width="118" height="44" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.4"/>
-  <text x="58" y="376" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">MATCHER</text>
+  <text x="58" y="376" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">MATCHER</text>
   <text x="58" y="393" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">SIFT + RANSAC</text>
 
   <rect x="174" y="358" width="118" height="44" rx="6" fill="#09090B" stroke="#27272A"/>
-  <text x="186" y="376" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">ROTATION</text>
+  <text x="186" y="376" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">ROTATION</text>
   <text x="186" y="393" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">20° Invariant</text>
 
   <rect x="302" y="358" width="118" height="44" rx="6" fill="#09090B" stroke="#27272A"/>
-  <text x="314" y="376" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">FALLBACK</text>
+  <text x="314" y="376" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9">FALLBACK</text>
   <text x="314" y="393" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Hu Moments</text>
 
   <!-- Right API & Catalog Panel -->
@@ -58,15 +58,15 @@
 
   <rect x="476" y="128" width="278" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
   <text x="492" y="150" fill="#22D3EE" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">POST /api/vision/analyze</text>
-  <text x="492" y="170" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Threshold mask + top catalog matches</text>
+  <text x="492" y="170" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Threshold mask + top catalog matches</text>
 
   <rect x="476" y="198" width="278" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
   <text x="492" y="220" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">GET / POST / PATCH / DELETE</text>
-  <text x="492" y="240" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">/api/pieces + synced disk uploads</text>
+  <text x="492" y="240" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">/api/pieces + synced disk uploads</text>
 
   <rect x="476" y="268" width="278" height="58" rx="8" fill="#09090B" stroke="#27272A"/>
   <text x="492" y="290" fill="#E4E4E7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">4 Seeded CIM Samples</text>
-  <text x="492" y="310" fill="#71717A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Espada M/H • Rodamiento M/H</text>
+  <text x="492" y="310" fill="#A1A1AA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">Espada M/H • Rodamiento M/H</text>
 
   <rect x="476" y="344" width="278" height="58" rx="8" fill="#10B981" fill-opacity="0.08" stroke="#10B981" stroke-opacity="0.35"/>
   <text x="492" y="368" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">React 18 + Pytest + Docker</text>
