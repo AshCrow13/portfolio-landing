@@ -33,7 +33,16 @@ portfolio-landing/
 
 ## Configuración y despliegue
 
-El proyecto está configurado con `base: '/portfolio-landing/'` en `astro.config.mjs` para servir correctamente bajo GitHub Pages (`https://ashcrow13.github.io/portfolio-landing/`).
+El proyecto está configurado con `base: '/portfolio-landing/'` en `astro.config.mjs` para servir correctamente bajo GitHub Pages:
+
+- **Español:** `https://ashcrow13.github.io/portfolio-landing/`
+- **English:** `https://ashcrow13.github.io/portfolio-landing/en/`
+
+### Activar GitHub Pages (`.github/workflows/deploy.yml`)
+
+1. Abre **Settings → Pages** en el repositorio `AshCrow13/portfolio-landing`.
+2. En **Build and deployment → Source**, selecciona **GitHub Actions**.
+3. El workflow `Deploy to GitHub Pages` compila (`npm run check`, `npm run build`, `npm test`) y publica `dist/` automáticamente en cada push a `main` (o manualmente con **Run workflow**).
 
 Cuando despliegues demos en vivo de tus proyectos, agrega `liveDemoUrl` en `src/data/projects.ts` para activar automáticamente el botón de demo.
 
