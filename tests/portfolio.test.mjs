@@ -48,6 +48,9 @@ test('All projects have valid GitHub URLs under AshCrow13', () => {
       `https://github.com/AshCrow13/${project.repoName}`,
       `repoUrl must match repoName for ${project.name}`
     );
+    if (project.liveDemoUrl) {
+      assert.match(project.liveDemoUrl, /^https:\/\//, `Invalid liveDemoUrl for ${project.name}`);
+    }
   }
 });
 
@@ -143,9 +146,13 @@ test('Built dist HTML files exist, respect base /portfolio-landing/, and 404 omi
   assert.match(indexHtml, /href="\/portfolio-landing\/en\/"/);
   assert.match(indexHtml, /src="\/portfolio-landing\/images\/projects\//);
   assert.match(indexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/"/);
+  assert.match(indexHtml, /href="https:\/\/muvra\.ashcrow13\.workers\.dev"/);
+  assert.match(indexHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
 
   assert.match(enIndexHtml, /href="\/portfolio-landing\/"/);
   assert.match(enIndexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/en\/"/);
+  assert.match(enIndexHtml, /href="https:\/\/muvra\.ashcrow13\.workers\.dev"/);
+  assert.match(enIndexHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
 
   assert.match(notFoundHtml, /name="robots" content="noindex, nofollow"/);
   assert.match(notFoundHtml, /href="\/portfolio-landing\/"/);

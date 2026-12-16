@@ -68,11 +68,12 @@ export const PROJECTS: ProjectItem[] = [
     tier: 1,
     repoName: 'Muvra',
     repoUrl: 'https://github.com/AshCrow13/Muvra',
+    liveDemoUrl: 'https://muvra.ashcrow13.workers.dev',
     image: '/images/projects/muvra-progress.png',
     stack: ['React Native', 'Expo SDK 58', 'TypeScript Strict', 'SQLite + Drizzle ORM', 'Zustand', 'NativeWind v4', 'Jest'],
     highlightMetric: {
-      es: '100% Offline-First • 120 Ejercicios • 15 Suites Jest',
-      en: '100% Offline-First • 120 Exercises • 15 Jest Suites'
+      es: '100% Offline-First • 120 Ejercicios • 17 Suites Jest',
+      en: '100% Offline-First • 120 Exercises • 17 Jest Suites'
     },
     copy: {
       es: {
@@ -82,7 +83,7 @@ export const PROJECTS: ProjectItem[] = [
         achievements: [
           'Persistencia local-first con expo-sqlite + Drizzle ORM (9 tablas y migraciones SQL versionadas) con recuperación automática de sesiones interrumpidas.',
           'Catálogo curado clean-room de 120 ejercicios en 17 grupos musculares, mapa corporal SVG interactivo (carga 96h / volumen 7d) y respaldo JSON + CSV (RFC 4180).',
-          'Módulo i18n propio cero-dependencias con paridad ES/EN verificada en compilación y 15 suites Jest cubriendo dominio e integración end-to-end.'
+          'Módulo i18n propio cero-dependencias con paridad ES/EN verificada en compilación y 17 suites Jest cubriendo dominio e integración end-to-end.'
         ],
         imageAlt: 'Captura real de Muvra mostrando progreso semanal, volumen muscular y mapa corporal interactivo'
       },
@@ -93,7 +94,7 @@ export const PROJECTS: ProjectItem[] = [
         achievements: [
           'Local-first persistence on expo-sqlite + Drizzle ORM (9 tables, versioned SQL migrations) with automatic recovery of interrupted sessions.',
           'Clean-room catalog of 120 exercises across 17 muscle groups, interactive SVG body map (96h load / 7d volume), and atomic JSON + RFC 4180 CSV export.',
-          'Zero-dependency typed ES/EN i18n module verified at build time alongside 15 Jest suites covering domain logic and end-to-end integration.'
+          'Zero-dependency typed ES/EN i18n module verified at build time alongside 17 Jest suites covering domain logic and end-to-end integration.'
         ],
         imageAlt: 'Real screenshot of Muvra showing weekly progress, muscle volume, and interactive body map'
       }
@@ -303,6 +304,7 @@ export const PROJECTS: ProjectItem[] = [
     tier: 2,
     repoName: 'servicios-limpieza-concepcion',
     repoUrl: 'https://github.com/AshCrow13/servicios-limpieza-concepcion',
+    liveDemoUrl: 'https://servicios-limpieza-concepcion.ashcrow13.workers.dev',
     image: '/images/projects/servicios-limpieza.png',
     stack: ['Astro 7', 'Tailwind CSS v4', 'TypeScript Strict', 'node:test', 'Schema.org'],
     highlightMetric: {
