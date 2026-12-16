@@ -106,7 +106,7 @@ export const PROJECTS: ProjectItem[] = [
     tier: 1,
     repoName: 'visual-parts-catalog',
     repoUrl: 'https://github.com/AshCrow13/visual-parts-catalog',
-    image: '/images/projects/visual-parts-catalog.svg',
+    image: '/images/projects/visual-parts-catalog.png',
     stack: ['Python 3.11', 'FastAPI', 'OpenCV (SIFT/RANSAC)', 'React 18', 'TypeScript', 'SQLite', 'Docker Compose', 'Pytest'],
     highlightMetric: {
       es: 'Invariante a Rotación 20° • Clasificación Macho/Hembra',
@@ -122,7 +122,7 @@ export const PROJECTS: ProjectItem[] = [
           'Clasificador estructural automático (Macho / Hembra / Indeterminado) mediante jerarquía de contornos RETR_TREE y rectangularidad minAreaRect.',
           'API REST en FastAPI + SQLite con escáner dual (cámara web getUserMedia y drag-and-drop), 4 piezas reales del Lab CIM (UBB) y tests con Pytest/HTTPX.'
         ],
-        imageAlt: 'Diagrama esquemático de visual-parts-catalog mostrando detección SIFT/RANSAC y API FastAPI'
+        imageAlt: 'Captura real del escáner de visual-parts-catalog mostrando análisis OpenCV SIFT/RANSAC, máscara umbralizada y coincidencia en catálogo'
       },
       en: {
         tagline: 'Visual recognition, geometric classification, and CRUD catalog for industrial mechanical parts.',
@@ -133,7 +133,7 @@ export const PROJECTS: ProjectItem[] = [
           'Automatic structural classifier (Male / Female / Indeterminate) using RETR_TREE contour hierarchy and minAreaRect geometry.',
           'FastAPI + SQLite REST backend with dual scanner (getUserMedia webcam + drag-and-drop), 4 real CIM Lab (UBB) sample parts, and Pytest/HTTPX tests.'
         ],
-        imageAlt: 'Schematic preview of visual-parts-catalog showing SIFT/RANSAC detection and FastAPI backend'
+        imageAlt: 'Real screenshot of visual-parts-catalog scanner showing OpenCV SIFT/RANSAC analysis, threshold mask, and catalog match'
       }
     }
   },
