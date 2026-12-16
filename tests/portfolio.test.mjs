@@ -148,11 +148,15 @@ test('Built dist HTML files exist, respect base /portfolio-landing/, and 404 omi
   assert.match(indexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/"/);
   assert.match(indexHtml, /href="https:\/\/muvra\.ashcrow13\.workers\.dev"/);
   assert.match(indexHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
+  assert.match(indexHtml, /href="https:\/\/nexocomanda\.onrender\.com"/);
+  assert.match(indexHtml, /30–50 s/);
 
   assert.match(enIndexHtml, /href="\/portfolio-landing\/"/);
   assert.match(enIndexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/en\/"/);
   assert.match(enIndexHtml, /href="https:\/\/muvra\.ashcrow13\.workers\.dev"/);
   assert.match(enIndexHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
+  assert.match(enIndexHtml, /href="https:\/\/nexocomanda\.onrender\.com"/);
+  assert.match(enIndexHtml, /30–50s/);
 
   assert.match(notFoundHtml, /name="robots" content="noindex, nofollow"/);
   assert.match(notFoundHtml, /href="\/portfolio-landing\/"/);

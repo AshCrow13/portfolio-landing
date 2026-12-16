@@ -109,6 +109,12 @@ const copy = SITE_CONFIG.sections[lang];
                     </a>
                   )}
                 </div>
+
+                {project.liveDemoUrl && project.demoNote?.[lang] && (
+                  <p class="mt-2 text-[11px] leading-relaxed text-zinc-400">
+                    {project.demoNote[lang]}
+                  </p>
+                )}
               </div>
             </article>
           );

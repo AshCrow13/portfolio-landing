@@ -15,6 +15,7 @@ export interface ProjectItem {
   repoName: string;
   repoUrl: string;
   liveDemoUrl?: string;
+  demoNote?: Record<Locale, string>;
   image: string | Record<Locale, string>;
   stack: string[];
   highlightMetric: Record<Locale, string>;
@@ -187,6 +188,11 @@ export const PROJECTS: ProjectItem[] = [
     tier: 2,
     repoName: 'NexoComanda',
     repoUrl: 'https://github.com/AshCrow13/NexoComanda',
+    liveDemoUrl: 'https://nexocomanda.onrender.com',
+    demoNote: {
+      es: 'Demo en Render Free: puede tardar ~30–50 s en despertar tras inactividad.',
+      en: 'Render Free demo: may take ~30–50s to wake up after inactivity.'
+    },
     image: '/images/projects/nexocomanda.png',
     stack: ['React 18', 'Express 4', 'TypeORM', 'PostgreSQL 16', 'Swagger', 'Vitest'],
     highlightMetric: {
