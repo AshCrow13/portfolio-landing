@@ -187,7 +187,7 @@ export const PROJECTS: ProjectItem[] = [
     tier: 2,
     repoName: 'NexoComanda',
     repoUrl: 'https://github.com/AshCrow13/NexoComanda',
-    image: '/images/projects/nexocomanda.svg',
+    image: '/images/projects/nexocomanda.png',
     stack: ['React 18', 'Express 4', 'TypeORM', 'PostgreSQL 16', 'Swagger', 'Vitest'],
     highlightMetric: {
       es: 'RBAC 4 Roles • KDS FIFO • Descuento de Stock',
@@ -204,7 +204,7 @@ export const PROJECTS: ProjectItem[] = [
           'Descuento y reposición automática de stock según receta al crear o cancelar pedidos.',
           'Dual DB PostgreSQL 16 / sql.js para tests de integración rápidos con Vitest + Supertest.'
         ],
-        imageAlt: 'Diagrama de tablero KDS Kanban y arquitectura RBAC de NexoComanda'
+        imageAlt: 'Captura real de la Pantalla de Cocina (KDS) Kanban de NexoComanda con comandas activas en tiempo real'
       },
       en: {
         vertical: 'Operational Full-Stack',
@@ -216,7 +216,7 @@ export const PROJECTS: ProjectItem[] = [
           'Automatic recipe-based ingredient stock deduction and restoration on order updates.',
           'Dual PostgreSQL 16 / sql.js setup enabling fast Vitest + Supertest integration suites.'
         ],
-        imageAlt: 'NexoComanda KDS Kanban board and RBAC architecture schematic'
+        imageAlt: 'Real screenshot of NexoComanda Kanban Kitchen Display System (KDS) showing live active orders'
       }
     }
   },
