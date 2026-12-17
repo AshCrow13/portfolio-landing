@@ -340,7 +340,7 @@ export const PROJECTS: ProjectItem[] = [
         vertical: 'Frontend SSG & SEO',
         tagline: 'Landing estática con simulador interactivo de cotización CLP y SEO geográfico para el Gran Concepción.',
         problem:
-          'Entregar una web comercial ultrarrápida, accesible y con estimación de precios transparente sin runtime JS innecesario.',
+          'Publicar una landing comercial estática, accesible y con estimación de precios transparente sin runtime JS innecesario.',
         achievements: [
           'Lógica de cotización CLP aislada en funciones puras TypeScript cubiertas por node:test.',
           'HTML estático con astro:assets (WebP), Schema.org local (CL-BI) y diálogo nativo.',
@@ -352,7 +352,7 @@ export const PROJECTS: ProjectItem[] = [
         vertical: 'Frontend SSG & SEO',
         tagline: 'Static landing page with an interactive CLP quote estimator and local SEO for Greater Concepción.',
         problem:
-          'Deliver an ultra-fast, accessible commercial web experience with transparent pricing estimation and zero framework runtime overhead.',
+          'Ship a static, accessible commercial landing page with transparent CLP pricing estimation and zero unnecessary JS runtime.',
         achievements: [
           'CLP quote estimation logic isolated in pure TypeScript functions tested with node:test.',
           'Static HTML with astro:assets (WebP), local Schema.org (CL-BI), and native <dialog> viewer.',

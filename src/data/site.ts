@@ -283,7 +283,7 @@ export const SITE_CONFIG: SiteConfig = {
   hero: {
     es: {
       badge: 'Concepción, Chile · Disponible para roles Full-Stack / Backend / DevOps',
-      headline: 'Sistemas confiables, de extremo a extremo.',
+      headline: 'Software Full-Stack, Backend y Visión Artificial en producción.',
       subheadline:
         'Estudiante de último año de Ingeniería Civil en Informática (UBB, en tesis con LLMs). Construyo plataformas TypeScript/Node.js, apps offline-first, visión artificial y pipelines CI/CD con seguridad desde el diseño.',
       primaryCta: 'Explorar Proyectos Flagship',
@@ -313,7 +313,7 @@ export const SITE_CONFIG: SiteConfig = {
     },
     en: {
       badge: 'Concepción, Chile · Open to Full-Stack / Backend / DevOps roles',
-      headline: 'Reliable software, built end to end.',
+      headline: 'Production Full-Stack, Backend & Computer Vision software.',
       subheadline:
         'Final-year Computer Engineering student (UBB, LLM thesis in progress). I build TypeScript/Node.js platforms, offline-first apps, computer vision systems, and CI/CD pipelines with security by design.',
       primaryCta: 'Explore Flagship Projects',
@@ -353,8 +353,8 @@ export const SITE_CONFIG: SiteConfig = {
         value: 'Traductor de SQL espacial a lenguaje natural con LLMs'
       },
       {
-        label: '3 demos en vivo · $0',
-        value: 'Muvra · NexoComanda · Servicios Concepción + Release v0.3.1'
+        label: '3 demos en vivo',
+        value: 'Muvra · NexoComanda · Servicios Concepción'
       }
     ],
     en: [
@@ -499,7 +499,7 @@ export const SITE_CONFIG: SiteConfig = {
       stackDescription:
         'Herramientas seleccionadas por confiabilidad, tipado estricto y mantenibilidad a largo plazo.',
       contactEyebrow: 'Hablemos',
-      contactTitle: '¿Construimos algo sólido juntos?',
+      contactTitle: 'Disponible para roles Full-Stack, Backend o DevOps Junior.',
       contactDescription:
         'Abierto a oportunidades Full-Stack, Backend con TypeScript/Python o roles DevOps Junior en Concepción o remoto.',
       contactGithubCta: 'GitHub (@AshCrow13)',
@@ -524,7 +524,7 @@ export const SITE_CONFIG: SiteConfig = {
       stackDescription:
         'Tools chosen for reliability, strict type safety, and long-term maintainability.',
       contactEyebrow: 'Get in Touch',
-      contactTitle: 'Let’s build something solid together.',
+      contactTitle: 'Open to Junior Full-Stack, Backend, or DevOps roles.',
       contactDescription:
         'Open to Full-Stack, TypeScript/Python Backend, or Junior DevOps roles in Concepción or remote.',
       contactGithubCta: 'GitHub (@AshCrow13)',
@@ -556,7 +556,7 @@ export const SITE_CONFIG: SiteConfig = {
         title: 'Frontend / Mobile',
         subtitle: 'Interfaces reactivas, offline-first y SSG',
         items: ['React 19', 'TypeScript Strict', 'Astro 7', 'Tailwind CSS v4', 'React Native (Expo)', 'SQLite + Drizzle ORM', 'Zustand', 'TanStack Query'],
-        principle: 'Cero fricción en UX, estado predecible y accesibilidad nativa.'
+        principle: 'HTML estático sin JS innecesario, estado predecible y accesibilidad WCAG AA.'
       },
       {
         id: 'vision',
@@ -596,7 +596,7 @@ export const SITE_CONFIG: SiteConfig = {
         title: 'Frontend / Mobile',
         subtitle: 'Reactive UIs, offline-first mobile, and SSG',
         items: ['React 19', 'TypeScript Strict', 'Astro 7', 'Tailwind CSS v4', 'React Native (Expo)', 'SQLite + Drizzle ORM', 'Zustand', 'TanStack Query'],
-        principle: 'Frictionless UX, predictable state, and native web accessibility.'
+        principle: 'Minimal client JavaScript, predictable state, and WCAG AA accessibility.'
       },
       {
         id: 'vision',
