@@ -1,5 +1,7 @@
 # Portafolio — Omar Castro González (`AshCrow13`)
 
+**Idioma / Language:** **Español** | [English](README.en.md)
+
 Landing page bilingüe (**ES / EN**) de ingeniería de software enfocada en roles **Full-Stack & Software Engineer** (Concepción, Chile).
 
 ## Stack Técnico
