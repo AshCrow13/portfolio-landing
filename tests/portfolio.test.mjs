@@ -219,4 +219,37 @@ test('Built dist multi-page HTML files exist, respect base /portfolio-landing/, 
   assert.equal(notFoundHtml.includes('rel="canonical"'), false, '404.html must not include rel="canonical"');
   assert.equal(notFoundHtml.includes('hreflang='), false, '404.html must not include hreflang');
   assert.equal(notFoundHtml.includes('property="og:url"'), false, '404.html must not include og:url');
+
+  const robotsPath = path.join(distDir, 'robots.txt');
+  const sitemapPath = path.join(distDir, 'sitemap.xml');
+  assert.equal(fs.existsSync(robotsPath), true, 'Missing dist/robots.txt');
+  assert.equal(fs.existsSync(sitemapPath), true, 'Missing dist/sitemap.xml');
+
+  const robotsTxt = fs.readFileSync(robotsPath, 'utf8');
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+
+  assert.match(robotsTxt, /Sitemap:\s*https:\/\/ashcrow13\.github\.io\/portfolio-landing\/sitemap\.xml/);
+  assert.match(sitemapXml, /<urlset/i);
+  assert.equal(sitemapXml.includes('404.html'), false, 'sitemap.xml must exclude 404.html');
+
+  const expectedSitemapUrls = [
+    'https://ashcrow13.github.io/portfolio-landing/',
+    'https://ashcrow13.github.io/portfolio-landing/sobre-mi/',
+    'https://ashcrow13.github.io/portfolio-landing/proyectos/',
+    'https://ashcrow13.github.io/portfolio-landing/en/',
+    'https://ashcrow13.github.io/portfolio-landing/en/about/',
+    'https://ashcrow13.github.io/portfolio-landing/en/projects/',
+    ...PROJECTS.flatMap((project) => [
+      `https://ashcrow13.github.io/portfolio-landing/proyectos/${project.id}/`,
+      `https://ashcrow13.github.io/portfolio-landing/en/projects/${project.id}/`
+    ])
+  ];
+
+  for (const expectedUrl of expectedSitemapUrls) {
+    assert.equal(
+      sitemapXml.includes(`<loc>${expectedUrl}</loc>`),
+      true,
+      `Missing expected sitemap URL: ${expectedUrl}`
+    );
+  }
 });

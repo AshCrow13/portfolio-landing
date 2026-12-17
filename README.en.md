@@ -2,11 +2,11 @@
 
 **Language / Idioma:** [Español](README.md) | **English**
 
-Bilingual (**ES / EN**) software engineering portfolio landing page focused on **Full-Stack & Software Engineer** roles (Concepción, Chile).
+Bilingual (**ES / EN**) multi-page software engineering portfolio focused on **Full-Stack & Software Engineer** roles (Concepción, Chile).
 
 ## Tech Stack
 
-- **Astro 7** (Static Site Generation, `/` and `/en/` routes + `404.astro`)
+- **Astro 7** (Static Site Generation, multi-page ES routes `/`, `/sobre-mi/`, `/proyectos/`, `/proyectos/[id]/`, EN equivalents `/en/`, `/en/about/`, `/en/projects/`, `/en/projects/[id]/`, and `404.astro`)
 - **Tailwind CSS v4** (`@tailwindcss/vite`)
 - **TypeScript** (`astro/tsconfigs/strict`)
 - **Testing:** `node:test` (`tests/portfolio.test.mjs`)
@@ -16,20 +16,25 @@ Bilingual (**ES / EN**) software engineering portfolio landing page focused on *
 ```text
 portfolio-landing/
 ├── public/
+│   ├── .nojekyll              # Disables Jekyll processing on GitHub Pages
 │   ├── favicon.svg
-│   └── images/projects/       # Real UI screenshots and project visuals
+│   ├── images/og-cover.png    # Open Graph / Twitter Card image
+│   └── images/projects/       # Real PNG project screenshots
 ├── src/
-│   ├── components/            # Navbar, Hero, FlagshipSection, SupportSection, StackSection, ContactFooter
+│   ├── components/            # Navbar, HomeView, AboutView, ProjectsIndexView, ProjectDetailView, ContactFooter
 │   ├── data/
-│   │   ├── site.ts            # Centralized ES/EN config, contact links, and stack categories
+│   │   ├── site.ts            # Centralized ES/EN config, experience, education, contact links, and stack
 │   │   └── projects.ts        # Typed catalog: Tier 1 (4) and Tier 2 (4) with optional liveDemoUrl
 │   ├── layouts/
-│   │   └── Layout.astro       # SEO, hreflang, OpenGraph, skip-link, and Person JSON-LD
+│   │   └── Layout.astro       # SEO, canonical, hreflang, OpenGraph, skip-link, and Person JSON-LD
 │   ├── pages/
-│   │   ├── index.astro        # Spanish version (/)
-│   │   ├── en/index.astro     # English version (/en/)
+│   │   ├── index.astro        # Spanish Home (/)
+│   │   ├── sobre-mi.astro     # About & experience (/sobre-mi/)
+│   │   ├── proyectos/         # Projects index (/proyectos/) and detail ([id].astro)
+│   │   ├── en/                # English equivalents (/en/, /en/about/, /en/projects/, /en/projects/[id]/)
 │   │   └── 404.astro          # Bilingual 404 page
-│   └── styles/global.css
+│   ├── styles/global.css
+│   └── utils/url.ts           # withBase() helper for basePath-aware routing
 └── tests/portfolio.test.mjs
 ```
 
