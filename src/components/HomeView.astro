@@ -19,7 +19,6 @@ const snapshots = SITE_CONFIG.homeSnapshots[lang];
 const projectsUrl = withBase(lang === 'es' ? '/proyectos/' : '/en/projects/');
 const aboutUrl = withBase(lang === 'es' ? '/sobre-mi/' : '/en/about/');
 const detailBase = lang === 'es' ? '/proyectos/' : '/en/projects/';
-const roman = ['I', 'II', 'III', 'IV'];
 ---
 
 <Layout lang={lang} esPath="/" enPath="/en/">
@@ -27,38 +26,33 @@ const roman = ['I', 'II', 'III', 'IV'];
 
   <main id="main-content" class="flex-1">
     <!-- Hero -->
-    <section class="pm-aura border-b border-[var(--border)] py-16 sm:py-20">
+    <section class="pm-aura border-b border-[var(--border)] py-10 sm:py-12">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="pm-hero-main pm-reveal max-w-3xl">
-          <p class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--ink)]">
-            <span class="pm-pulse h-2 w-2 rounded-full bg-[var(--badge-dot)]" aria-hidden="true"></span>
+        <div class="pm-hero-main max-w-3xl">
+          <p class="inline-flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs font-medium text-[var(--ink)]">
+            <span class="h-2 w-2 rounded-full bg-[var(--badge-dot)]" aria-hidden="true"></span>
             <span>{hero.badge}</span>
           </p>
 
-          <!-- Ex-Libris Crest -->
-          <div class="mt-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.24em] text-[var(--accent-text)]" aria-hidden="true">
-            <span>— EX LIBRIS · ASHCROW13 —</span>
-          </div>
-
-          <p class="mt-5 font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
-            {SITE_CONFIG.author.name} // @{SITE_CONFIG.author.handle}
+          <p class="mt-4 font-mono text-xs font-semibold text-[var(--accent-text)]">
+            {SITE_CONFIG.author.name} · @{SITE_CONFIG.author.handle}
           </p>
 
-          <h1 class="pm-heading mt-3 text-4xl leading-[1.08] text-[var(--ink)] sm:text-5xl">
+          <h1 class="pm-heading mt-2 text-[var(--ink)]">
             {hero.headline}
           </h1>
 
-          <p class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
             {hero.subheadline}
           </p>
 
-          <div class="pm-hero-actions mt-9 flex flex-wrap items-center gap-3.5">
-            <a href={projectsUrl} class="pm-btn-primary px-5 py-3 text-sm">
+          <div class="pm-hero-actions mt-6 flex flex-wrap items-center gap-3.5">
+            <a href={projectsUrl} class="pm-btn-primary px-5 py-2.5 text-sm">
               <span>{pages.viewAllProjectsCta}</span>
               <span class="pm-arrow" aria-hidden="true">→</span>
             </a>
 
-            <a href={aboutUrl} class="pm-btn-secondary px-5 py-3 text-sm">
+            <a href={aboutUrl} class="pm-btn-secondary px-5 py-2.5 text-sm">
               <span>{pages.aboutCta}</span>
             </a>
 
@@ -83,30 +77,37 @@ const roman = ['I', 'II', 'III', 'IV'];
         </div>
 
         <!-- Compact Trayectoria / Resumen Bar -->
-        <div class="pm-reveal mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3" style="--delay: 90ms;">
-          {
-            snapshots.map((item) => (
-              <a
-                href={aboutUrl}
-                class="pm-surface group flex flex-col justify-between px-4 py-3.5 transition-colors hover:border-[var(--border-hover)]"
-              >
-                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
-                  {item.label}
-                </span>
-                <span class="mt-1 text-xs leading-relaxed text-[var(--muted)] transition-colors group-hover:text-[var(--ink)]">
-                  {item.value}
-                </span>
-              </a>
-            ))
-          }
+        <div class="mt-8 border-t border-[var(--border)] pt-5">
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-[1fr_1fr_1fr_auto] md:items-center md:gap-6">
+            {
+              snapshots.map((item) => (
+                <div class="min-w-0">
+                  <span class="block font-mono text-xs font-semibold text-[var(--accent-text)]">
+                    {item.label}
+                  </span>
+                  <span class="mt-0.5 block text-xs leading-relaxed text-[var(--muted)]">
+                    {item.value}
+                  </span>
+                </div>
+              ))
+            }
+
+            <a
+              href={aboutUrl}
+              class="inline-flex items-center gap-1.5 justify-self-start font-mono text-xs font-bold text-[var(--ink)] underline-offset-4 transition-colors hover:text-[var(--accent-text)] hover:underline md:justify-self-end"
+            >
+              <span>{pages.aboutCta}</span>
+              <span class="pm-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Selected Work (Horizontal alternating rows) -->
-    <section class="py-16 sm:py-20">
+    <section class="py-12 sm:py-16">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="pm-reveal flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end">
+        <div class="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end">
           <div>
             <p class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
               {pages.featuredEyebrow}
@@ -134,10 +135,7 @@ const roman = ['I', 'II', 'III', 'IV'];
               const detailHref = withBase(`${detailBase}${project.id}/`);
 
               return (
-                <article
-                  class="pm-project-item pm-reveal group relative overflow-hidden p-4"
-                  style={`--delay: ${index * 70}ms;`}
-                >
+                <article class="pm-project-item group relative overflow-hidden p-4">
                   <div class="pm-item-content flex h-full flex-col justify-between">
                     <div class="pm-item-media">
                       <a href={detailHref} class="pm-img-wrap relative block">
@@ -166,15 +164,10 @@ const roman = ['I', 'II', 'III', 'IV'];
 
                     <div class="pm-item-body px-1 pt-4 pb-1">
                       <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                          <span class="inline-flex rounded-full border border-[var(--border)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--accent-text)]">
-                            {roman[index] ?? index + 1}
-                          </span>
-                          <span class="font-mono text-xs font-bold text-[var(--accent-text)]">
-                            0{index + 1} // {project.category.toUpperCase()}
-                          </span>
-                        </div>
-                        <span class="font-mono text-[11px] text-[var(--muted)]">
+                        <span class="font-mono text-xs font-bold text-[var(--accent-text)]">
+                          0{index + 1} · {pages.filters[project.category]}
+                        </span>
+                        <span class="font-mono text-xs text-[var(--muted)]">
                           {project.highlightMetric[lang]}
                         </span>
                       </div>

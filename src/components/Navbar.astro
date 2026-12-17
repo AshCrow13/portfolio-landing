@@ -39,7 +39,7 @@ const navItems = [
       </span>
     </a>
 
-    <nav aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'} class="hidden items-center gap-1 md:flex">
+    <nav aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'} class="hidden items-center gap-5 md:flex">
       {
         navItems.map((item) => {
           const isCurrent = currentPath === item.key;
@@ -47,10 +47,10 @@ const navItems = [
             <a
               href={item.href}
               aria-current={isCurrent ? 'page' : undefined}
-              class={`rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold tracking-wide transition-colors ${
+              class={`border-b-2 py-1.5 font-mono text-xs font-semibold tracking-wide transition-colors ${
                 isCurrent
-                  ? 'border border-[var(--border-hover)] bg-[var(--surface-alt)] text-[var(--accent-text)]'
-                  : 'text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]'
+                  ? 'border-[var(--accent)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
               {item.label}
@@ -75,7 +75,7 @@ const navItems = [
         href={switchLangHref}
         hreflang={lang === 'es' ? 'en' : 'es'}
         aria-label={lang === 'es' ? 'Switch to English' : 'Cambiar a Español'}
-        class="inline-flex items-center rounded-full border border-[var(--border-hover)] bg-[var(--accent-soft)] px-2.5 py-1.5 font-mono text-xs font-bold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
+        class="inline-flex items-center rounded-lg border border-[var(--border-hover)] bg-[var(--accent-soft)] px-2.5 py-1.5 font-mono text-xs font-bold text-[var(--accent-text)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--accent-ink)]"
       >
         {nav.switchLangLabel}
       </a>
@@ -94,10 +94,10 @@ const navItems = [
             <a
               href={item.href}
               aria-current={isCurrent ? 'page' : undefined}
-              class={`whitespace-nowrap rounded-full px-3 py-1 font-mono text-xs font-semibold ${
+              class={`whitespace-nowrap border-b-2 px-1 py-1 font-mono text-xs font-semibold transition-colors ${
                 isCurrent
-                  ? 'border border-[var(--border-hover)] bg-[var(--surface-alt)] text-[var(--accent-text)]'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                  ? 'border-[var(--accent)] text-[var(--accent-text)]'
+                  : 'border-transparent text-[var(--muted)] hover:text-[var(--ink)]'
               }`}
             >
               {item.label}

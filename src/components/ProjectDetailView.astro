@@ -48,10 +48,10 @@ const nextProject = currentIdx >= 0 && currentIdx < PROJECTS.length - 1 ? PROJEC
       </a>
 
       <!-- Header -->
-      <header class="pm-reveal mt-6 border-b border-[var(--border)] pb-8">
+      <header class="mt-6 border-b border-[var(--border)] pb-8">
         <div class="flex flex-wrap items-center gap-3">
-          <span class="font-mono text-xs font-bold uppercase text-[var(--accent-text)]">
-            0{currentIdx + 1} // TIER {project.tier} · {project.category.toUpperCase()}
+          <span class="font-mono text-xs font-bold text-[var(--accent-text)]">
+            0{currentIdx + 1} · Tier {project.tier} · {pages.filters[project.category]}
           </span>
           <span class="pm-tag px-3 py-0.5 text-xs">
             {project.highlightMetric[lang]}
@@ -110,24 +110,22 @@ const nextProject = currentIdx >= 0 && currentIdx < PROJECTS.length - 1 ? PROJEC
       </header>
 
       <!-- Screenshot Frame (Zero-crop) -->
-      <div class="pm-surface pm-reveal relative mt-8 overflow-hidden p-3 sm:p-4" style="--delay: 80ms;">
-        <div class="pm-img-wrap">
-          <img
-            src={withBase(imageSrc)}
-            alt={localized.imageAlt}
-            width="1280"
-            height="720"
-            loading="eager"
-            decoding="async"
-            class="pm-img"
-          />
-        </div>
+      <div class="pm-img-wrap mt-8">
+        <img
+          src={withBase(imageSrc)}
+          alt={localized.imageAlt}
+          width="1280"
+          height="720"
+          loading="eager"
+          decoding="async"
+          class="pm-img"
+        />
       </div>
 
       <!-- Problem & Achievements -->
       <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div class="space-y-6 lg:col-span-8">
-          <section class="pm-surface pm-reveal p-6" style="--delay: 120ms;">
+          <section class="pm-surface p-6">
             <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
               {sections.problemLabel}
             </h2>
@@ -136,7 +134,7 @@ const nextProject = currentIdx >= 0 && currentIdx < PROJECTS.length - 1 ? PROJEC
             </p>
           </section>
 
-          <section class="pm-surface pm-reveal p-6" style="--delay: 180ms;">
+          <section class="pm-surface p-6">
             <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
               {sections.achievementsLabel}
             </h2>
@@ -152,7 +150,7 @@ const nextProject = currentIdx >= 0 && currentIdx < PROJECTS.length - 1 ? PROJEC
         </div>
 
         <aside class="lg:col-span-4">
-          <div class="pm-surface pm-reveal p-6" style="--delay: 200ms;">
+          <div class="pm-surface p-6">
             <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
               {pages.stackLabel}
             </h2>
