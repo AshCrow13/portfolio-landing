@@ -1,0 +1,250 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import ContactFooter from './ContactFooter.astro';
+import { TIER_1_PROJECTS } from '../data/projects';
+import { SITE_CONFIG, type Locale } from '../data/site';
+import { withBase } from '../utils/url';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const hero = SITE_CONFIG.hero[lang];
+const pages = SITE_CONFIG.pages[lang];
+const sections = SITE_CONFIG.sections[lang];
+const snapshots = SITE_CONFIG.homeSnapshots[lang];
+
+const projectsUrl = withBase(lang === 'es' ? '/proyectos/' : '/en/projects/');
+const aboutUrl = withBase(lang === 'es' ? '/sobre-mi/' : '/en/about/');
+const detailBase = lang === 'es' ? '/proyectos/' : '/en/projects/';
+const roman = ['I', 'II', 'III', 'IV'];
+---
+
+<Layout lang={lang} esPath="/" enPath="/en/">
+  <Navbar lang={lang} currentPath="home" switchLangPath={lang === 'es' ? '/en/' : '/'} />
+
+  <main id="main-content" class="flex-1">
+    <!-- Hero -->
+    <section class="pm-aura border-b border-[var(--border)] py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="pm-hero-main pm-reveal max-w-3xl">
+          <p class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--ink)]">
+            <span class="pm-pulse h-2 w-2 rounded-full bg-[var(--badge-dot)]" aria-hidden="true"></span>
+            <span>{hero.badge}</span>
+          </p>
+
+          <!-- Ex-Libris Crest -->
+          <div class="mt-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.24em] text-[var(--accent-text)]" aria-hidden="true">
+            <span>— EX LIBRIS · ASHCROW13 —</span>
+          </div>
+
+          <p class="mt-5 font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
+            {SITE_CONFIG.author.name} // @{SITE_CONFIG.author.handle}
+          </p>
+
+          <h1 class="pm-heading mt-3 text-4xl leading-[1.08] text-[var(--ink)] sm:text-5xl">
+            {hero.headline}
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+            {hero.subheadline}
+          </p>
+
+          <div class="pm-hero-actions mt-9 flex flex-wrap items-center gap-3.5">
+            <a href={projectsUrl} class="pm-btn-primary px-5 py-3 text-sm">
+              <span>{pages.viewAllProjectsCta}</span>
+              <span class="pm-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href={aboutUrl} class="pm-btn-secondary px-5 py-3 text-sm">
+              <span>{pages.aboutCta}</span>
+            </a>
+
+            <a
+              href={SITE_CONFIG.author.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-2 font-mono text-xs font-semibold text-[var(--muted)] underline-offset-4 transition-colors hover:text-[var(--accent-text)] hover:underline"
+            >
+              {pages.linkedinCta} ↗
+            </a>
+
+            <a
+              href={SITE_CONFIG.author.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-2 font-mono text-xs font-semibold text-[var(--muted)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
+            >
+              {hero.secondaryCta} ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact Trayectoria / Resumen Bar -->
+        <div class="pm-reveal mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3" style="--delay: 90ms;">
+          {
+            snapshots.map((item) => (
+              <a
+                href={aboutUrl}
+                class="pm-surface group flex flex-col justify-between px-4 py-3.5 transition-colors hover:border-[var(--border-hover)]"
+              >
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--accent-text)]">
+                  {item.label}
+                </span>
+                <span class="mt-1 text-xs leading-relaxed text-[var(--muted)] transition-colors group-hover:text-[var(--ink)]">
+                  {item.value}
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work (Horizontal alternating rows) -->
+    <section class="py-16 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="pm-reveal flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-6 sm:flex-row sm:items-end">
+          <div>
+            <p class="font-mono text-xs font-bold uppercase tracking-widest text-[var(--accent-text)]">
+              {pages.featuredEyebrow}
+            </p>
+            <h2 class="pm-heading mt-1.5 text-3xl text-[var(--ink)] sm:text-4xl">
+              {pages.featuredTitle}
+            </h2>
+          </div>
+
+          <a
+            href={projectsUrl}
+            class="group inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--ink)] underline-offset-4 transition-colors hover:text-[var(--accent-text)] hover:underline"
+          >
+            <span>{pages.viewAllProjectsCta}</span>
+            <span class="pm-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="pm-home-featured-list mt-8">
+          {
+            TIER_1_PROJECTS.map((project, index) => {
+              const localized = project.copy[lang];
+              const imageSrc =
+                typeof project.image === 'string' ? project.image : project.image[lang];
+              const detailHref = withBase(`${detailBase}${project.id}/`);
+
+              return (
+                <article
+                  class="pm-project-item pm-reveal group relative overflow-hidden p-4"
+                  style={`--delay: ${index * 70}ms;`}
+                >
+                  <div class="pm-item-content flex h-full flex-col justify-between">
+                    <div class="pm-item-media">
+                      <a href={detailHref} class="pm-img-wrap relative block">
+                        <img
+                          src={withBase(imageSrc)}
+                          alt={localized.imageAlt}
+                          width="1280"
+                          height="720"
+                          loading={index < 2 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          class="pm-img"
+                        />
+                        {project.liveDemoUrl ? (
+                          <span class="pm-stamp absolute top-3 right-3 px-2.5 py-0.5 text-[10px] uppercase">
+                            {sections.demoCta}
+                          </span>
+                        ) : (
+                          project.releaseUrl && (
+                            <span class="pm-stamp absolute top-3 right-3 px-2.5 py-0.5 text-[10px] uppercase">
+                              {project.releaseLabel?.[lang] ?? pages.releaseCta}
+                            </span>
+                          )
+                        )}
+                      </a>
+                    </div>
+
+                    <div class="pm-item-body px-1 pt-4 pb-1">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                          <span class="inline-flex rounded-full border border-[var(--border)] px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--accent-text)]">
+                            {roman[index] ?? index + 1}
+                          </span>
+                          <span class="font-mono text-xs font-bold text-[var(--accent-text)]">
+                            0{index + 1} // {project.category.toUpperCase()}
+                          </span>
+                        </div>
+                        <span class="font-mono text-[11px] text-[var(--muted)]">
+                          {project.highlightMetric[lang]}
+                        </span>
+                      </div>
+
+                      <h3 class="pm-heading mt-2 text-2xl text-[var(--ink)] sm:text-3xl">
+                        <a href={detailHref} class="transition-colors hover:text-[var(--accent-text)]">
+                          {project.name}
+                        </a>
+                      </h3>
+
+                      <p class="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+                        {localized.tagline}
+                      </p>
+
+                      <div class="mt-4 flex flex-wrap gap-1.5">
+                        {project.stack.slice(0, 4).map((tech) => (
+                          <span class="pm-tag px-2.5 py-0.5 text-[11px]">{tech}</span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div class="pm-item-actions mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] px-1 pt-3.5">
+                      <a
+                        href={detailHref}
+                        class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[var(--ink)] transition-colors hover:text-[var(--accent-text)]"
+                      >
+                        <span>{pages.caseStudyCta}</span>
+                        <span class="pm-arrow" aria-hidden="true">→</span>
+                      </a>
+
+                      <div class="flex items-center gap-3">
+                        {project.liveDemoUrl && (
+                          <a
+                            href={project.liveDemoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono text-xs font-bold text-[var(--accent-text)] underline-offset-4 hover:underline"
+                          >
+                            {sections.demoCta} ↗
+                          </a>
+                        )}
+                        {project.releaseUrl && (
+                          <a
+                            href={project.releaseUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="font-mono text-xs font-bold text-[var(--accent-text)] underline-offset-4 hover:underline"
+                          >
+                            {project.releaseLabel?.[lang] ?? pages.releaseCta} ↗
+                          </a>
+                        )}
+                        <a
+                          href={project.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="font-mono text-xs font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]"
+                        >
+                          GitHub ↗
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <ContactFooter lang={lang} />
+</Layout>

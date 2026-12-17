@@ -8,13 +8,18 @@ export interface LocalizedProjectCopy {
   imageAlt: string;
 }
 
+export type ProjectCategory = 'fullstack' | 'mobile' | 'vision' | 'web';
+
 export interface ProjectItem {
   id: string;
   name: string;
   tier: 1 | 2;
+  category: ProjectCategory;
   repoName: string;
   repoUrl: string;
   liveDemoUrl?: string;
+  releaseUrl?: string;
+  releaseLabel?: Record<Locale, string>;
   demoNote?: Record<Locale, string>;
   image: string | Record<Locale, string>;
   stack: string[];
@@ -30,6 +35,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'agoracampus',
     name: 'AgoraCampus',
     tier: 1,
+    category: 'fullstack',
     repoName: 'AgoraCampus',
     repoUrl: 'https://github.com/AshCrow13/AgoraCampus',
     image: '/images/projects/agoracampus.png',
@@ -67,6 +73,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'muvra',
     name: 'Muvra',
     tier: 1,
+    category: 'mobile',
     repoName: 'Muvra',
     repoUrl: 'https://github.com/AshCrow13/Muvra',
     liveDemoUrl: 'https://muvra.ashcrow13.workers.dev',
@@ -105,6 +112,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'visual-parts-catalog',
     name: 'visual-parts-catalog',
     tier: 1,
+    category: 'vision',
     repoName: 'visual-parts-catalog',
     repoUrl: 'https://github.com/AshCrow13/visual-parts-catalog',
     image: '/images/projects/visual-parts-catalog.png',
@@ -142,8 +150,14 @@ export const PROJECTS: ProjectItem[] = [
     id: 'purplenobreak',
     name: 'PurpleNoBreak',
     tier: 1,
+    category: 'web',
     repoName: 'PurpleNoBreak',
     repoUrl: 'https://github.com/AshCrow13/PurpleNoBreak',
+    releaseUrl: 'https://github.com/AshCrow13/PurpleNoBreak/releases/tag/v0.3.1',
+    releaseLabel: {
+      es: 'Release v0.3.1',
+      en: 'Release v0.3.1'
+    },
     image: {
       es: '/images/projects/purplenobreak-es.png',
       en: '/images/projects/purplenobreak-en.png'
@@ -186,6 +200,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'nexocomanda',
     name: 'NexoComanda',
     tier: 2,
+    category: 'fullstack',
     repoName: 'NexoComanda',
     repoUrl: 'https://github.com/AshCrow13/NexoComanda',
     liveDemoUrl: 'https://nexocomanda.onrender.com',
@@ -230,6 +245,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'clasificador-arte-cnn',
     name: 'clasificador-arte-cnn',
     tier: 2,
+    category: 'vision',
     repoName: 'clasificador-arte-cnn',
     repoUrl: 'https://github.com/AshCrow13/clasificador-arte-cnn',
     image: '/images/projects/clasificador-arte-cnn.png',
@@ -269,6 +285,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'industrial-vision-lab',
     name: 'industrial-vision-lab',
     tier: 2,
+    category: 'vision',
     repoName: 'industrial-vision-lab',
     repoUrl: 'https://github.com/AshCrow13/industrial-vision-lab',
     image: '/images/projects/industrial-vision-lab.png',
@@ -308,6 +325,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'servicios-limpieza-concepcion',
     name: 'servicios-limpieza-concepcion',
     tier: 2,
+    category: 'web',
     repoName: 'servicios-limpieza-concepcion',
     repoUrl: 'https://github.com/AshCrow13/servicios-limpieza-concepcion',
     liveDemoUrl: 'https://servicios-limpieza-concepcion.ashcrow13.workers.dev',

@@ -51,19 +51,39 @@ test('All projects have valid GitHub URLs under AshCrow13', () => {
     if (project.liveDemoUrl) {
       assert.match(project.liveDemoUrl, /^https:\/\//, `Invalid liveDemoUrl for ${project.name}`);
     }
+    if (project.releaseUrl) {
+      assert.match(project.releaseUrl, /^https:\/\/github\.com\/AshCrow13\//, `Invalid releaseUrl for ${project.name}`);
+    }
   }
+
+  const purple = PROJECTS.find((p) => p.id === 'purplenobreak');
+  assert.ok(purple?.releaseUrl?.includes('/releases/tag/v0.3.1'), 'PurpleNoBreak must include v0.3.1 releaseUrl');
 });
 
 test('Bilingual completeness (ES and EN) for site config, pages, and all projects', () => {
   assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/index.astro')), true);
   assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/en/index.astro')), true);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/proyectos/index.astro')), true);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/en/projects/index.astro')), true);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/proyectos/[id].astro')), true);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/en/projects/[id].astro')), true);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/sobre-mi.astro')), true);
+  assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/en/about.astro')), true);
   assert.equal(fs.existsSync(path.join(ROOT_DIR, 'src/pages/404.astro')), true);
+
+  assert.match(SITE_CONFIG.author.linkedinUrl, /^https:\/\/www\.linkedin\.com\/in\//);
+  assert.match(SITE_CONFIG.author.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
 
   for (const lang of ['es', 'en']) {
     assert.ok(SITE_CONFIG.seo[lang].title.length > 10);
     assert.ok(SITE_CONFIG.seo[lang].description.length > 20);
     assert.ok(SITE_CONFIG.hero[lang].headline.length > 5);
     assert.equal(SITE_CONFIG.hero[lang].metrics.length, 4);
+    assert.equal(SITE_CONFIG.homeSnapshots[lang].length, 3);
+    assert.equal(SITE_CONFIG.aboutBio[lang].length, 2);
+    assert.equal(SITE_CONFIG.experience[lang].length, 3);
+    assert.equal(SITE_CONFIG.education[lang].length, 2);
+    assert.equal(SITE_CONFIG.languages[lang].length, 2);
     assert.equal(SITE_CONFIG.stackCategories[lang].length, 4);
   }
 
@@ -128,35 +148,70 @@ test('No orphan assets exist in public/images/projects/', () => {
   assert.deepEqual(orphans, [], `Orphan assets found in public/images/projects/: ${orphans.join(', ')}`);
 });
 
-test('Built dist HTML files exist, respect base /portfolio-landing/, and 404 omits canonical', () => {
+test('Built dist multi-page HTML files exist, respect base /portfolio-landing/, and 404 omits canonical', () => {
   const distDir = path.join(ROOT_DIR, 'dist');
-  const indexHtmlPath = path.join(distDir, 'index.html');
-  const enIndexHtmlPath = path.join(distDir, 'en', 'index.html');
-  const notFoundHtmlPath = path.join(distDir, '404.html');
+  const requiredPages = [
+    'index.html',
+    'en/index.html',
+    'proyectos/index.html',
+    'en/projects/index.html',
+    'sobre-mi/index.html',
+    'en/about/index.html',
+    'proyectos/nexocomanda/index.html',
+    'en/projects/muvra/index.html',
+    '404.html'
+  ];
 
-  assert.equal(fs.existsSync(indexHtmlPath), true, 'Missing dist/index.html');
-  assert.equal(fs.existsSync(enIndexHtmlPath), true, 'Missing dist/en/index.html');
-  assert.equal(fs.existsSync(notFoundHtmlPath), true, 'Missing dist/404.html');
+  for (const rel of requiredPages) {
+    assert.equal(fs.existsSync(path.join(distDir, rel)), true, `Missing dist/${rel}`);
+  }
 
-  const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
-  const enIndexHtml = fs.readFileSync(enIndexHtmlPath, 'utf8');
-  const notFoundHtml = fs.readFileSync(notFoundHtmlPath, 'utf8');
+  const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+  const enIndexHtml = fs.readFileSync(path.join(distDir, 'en', 'index.html'), 'utf8');
+  const proyectosHtml = fs.readFileSync(path.join(distDir, 'proyectos', 'index.html'), 'utf8');
+  const enProjectsHtml = fs.readFileSync(path.join(distDir, 'en', 'projects', 'index.html'), 'utf8');
+  const nexoDetailHtml = fs.readFileSync(path.join(distDir, 'proyectos', 'nexocomanda', 'index.html'), 'utf8');
+  const muvraDetailEnHtml = fs.readFileSync(path.join(distDir, 'en', 'projects', 'muvra', 'index.html'), 'utf8');
+  const purpleDetailEsHtml = fs.readFileSync(path.join(distDir, 'proyectos', 'purplenobreak', 'index.html'), 'utf8');
+  const purpleDetailEnHtml = fs.readFileSync(path.join(distDir, 'en', 'projects', 'purplenobreak', 'index.html'), 'utf8');
+  const aboutEsHtml = fs.readFileSync(path.join(distDir, 'sobre-mi', 'index.html'), 'utf8');
+  const aboutEnHtml = fs.readFileSync(path.join(distDir, 'en', 'about', 'index.html'), 'utf8');
+  const notFoundHtml = fs.readFileSync(path.join(distDir, '404.html'), 'utf8');
 
   assert.match(indexHtml, /href="\/portfolio-landing\/favicon\.svg"/);
   assert.match(indexHtml, /href="\/portfolio-landing\/en\/"/);
   assert.match(indexHtml, /src="\/portfolio-landing\/images\/projects\//);
   assert.match(indexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/"/);
   assert.match(indexHtml, /href="https:\/\/muvra\.ashcrow13\.workers\.dev"/);
-  assert.match(indexHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
-  assert.match(indexHtml, /href="https:\/\/nexocomanda\.onrender\.com"/);
-  assert.match(indexHtml, /30–50 s/);
+  assert.equal(indexHtml.includes('ashcrow-theme-lab'), false, 'Temporary Style Lab script must be removed');
+  assert.equal(indexHtml.includes('Style Lab'), false, 'Temporary Style Lab switcher must be removed');
 
   assert.match(enIndexHtml, /href="\/portfolio-landing\/"/);
   assert.match(enIndexHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/en\/"/);
   assert.match(enIndexHtml, /href="https:\/\/muvra\.ashcrow13\.workers\.dev"/);
-  assert.match(enIndexHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
-  assert.match(enIndexHtml, /href="https:\/\/nexocomanda\.onrender\.com"/);
-  assert.match(enIndexHtml, /30–50s/);
+
+  assert.match(proyectosHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/proyectos\/"/);
+  assert.match(proyectosHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
+  assert.match(proyectosHtml, /href="https:\/\/nexocomanda\.onrender\.com"/);
+  assert.match(proyectosHtml, /30–50 s/);
+
+  assert.match(enProjectsHtml, /rel="canonical" href="https:\/\/ashcrow13\.github\.io\/portfolio-landing\/en\/projects\/"/);
+  assert.match(enProjectsHtml, /href="https:\/\/servicios-limpieza-concepcion\.ashcrow13\.workers\.dev"/);
+  assert.match(enProjectsHtml, /href="https:\/\/nexocomanda\.onrender\.com"/);
+  assert.match(enProjectsHtml, /30–50s/);
+
+  assert.match(nexoDetailHtml, /href="https:\/\/nexocomanda\.onrender\.com"/);
+  assert.match(muvraDetailEnHtml, /href="https:\/\/muvra\.ashcrow13\.workers\.dev"/);
+  assert.match(purpleDetailEsHtml, /releases\/tag\/v0\.3\.1/);
+  assert.match(purpleDetailEnHtml, /releases\/tag\/v0\.3\.1/);
+
+  for (const aboutHtml of [aboutEsHtml, aboutEnHtml]) {
+    assert.match(aboutHtml, /MasterBase/);
+    assert.match(aboutHtml, /Falabella/);
+    assert.match(aboutHtml, /Universidad del Bío-Bío/);
+    assert.match(aboutHtml, /linkedin\.com\/in\/omar-castro-dev/);
+    assert.equal(aboutHtml.includes('8831'), false, 'Phone number must not be exposed in public portfolio');
+  }
 
   assert.match(notFoundHtml, /name="robots" content="noindex, nofollow"/);
   assert.match(notFoundHtml, /href="\/portfolio-landing\/"/);

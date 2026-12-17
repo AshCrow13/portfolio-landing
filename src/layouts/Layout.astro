@@ -8,19 +8,29 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  esPath?: string;
+  enPath?: string;
 }
 
-const { lang, title, description, noindex = false } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  noindex = false,
+  esPath = '/',
+  enPath = '/en/'
+} = Astro.props;
+
 const seo = SITE_CONFIG.seo[lang];
 const nav = SITE_CONFIG.nav[lang];
 const pageTitle = title ?? seo.title;
 const pageDescription = description ?? seo.description;
 
 const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://ashcrow13.github.io';
-const canonicalPath = lang === 'es' ? '/' : '/en/';
+const canonicalPath = lang === 'es' ? esPath : enPath;
 const canonicalUrl = `${siteOrigin}${withBase(canonicalPath)}`;
-const esUrl = `${siteOrigin}${withBase('/')}`;
-const enUrl = `${siteOrigin}${withBase('/en/')}`;
+const esUrl = `${siteOrigin}${withBase(esPath)}`;
+const enUrl = `${siteOrigin}${withBase(enPath)}`;
 const ogImageUrl = `${siteOrigin}${withBase(seo.ogImage)}`;
 
 const personSchema = {
@@ -29,8 +39,13 @@ const personSchema = {
   name: SITE_CONFIG.author.name,
   alternateName: SITE_CONFIG.author.handle,
   jobTitle: SITE_CONFIG.author.role,
-  url: esUrl,
-  sameAs: [SITE_CONFIG.author.githubUrl],
+  url: `${siteOrigin}${withBase('/')}`,
+  sameAs: [SITE_CONFIG.author.githubUrl, SITE_CONFIG.author.linkedinUrl],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Universidad del Bío-Bío'
+  },
+  knowsLanguage: ['es', 'en'],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Concepción',
@@ -41,13 +56,24 @@ const personSchema = {
 ---
 
 <!doctype html>
-<html lang={lang} class="dark">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    />
+
+    <script is:inline>
+      document.documentElement.classList.add('js-ready');
+    </script>
 
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     {
@@ -78,13 +104,48 @@ const personSchema = {
 
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
-  <body class="min-h-screen bg-[#09090B] text-zinc-100 antialiased">
+  <body class="relative z-0 flex min-h-screen flex-col antialiased">
+    <div class="pm-bg-stage" aria-hidden="true"></div>
+
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-emerald-500/60 focus:bg-zinc-950 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-emerald-300 focus:outline-none"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:border focus:border-[var(--border-hover)] focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-bold focus:text-[var(--accent-ink)] focus:outline-none"
     >
       {nav.skipToContent}
     </a>
     <slot />
+
+    <script is:inline>
+      (() => {
+        const items = document.querySelectorAll('.pm-reveal');
+        if (!items.length) return;
+
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        );
+
+        items.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            el.classList.add('is-visible');
+          } else {
+            observer.observe(el);
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

@@ -14,13 +14,42 @@ export interface StackCategory {
   principle: string;
 }
 
+export interface ExperienceItem {
+  period: string;
+  role: string;
+  organization: string;
+  summary: string;
+  tags: string[];
+}
+
+export interface EducationItem {
+  period: string;
+  title: string;
+  institution: string;
+  detail: string;
+}
+
+export interface LanguageItem {
+  name: string;
+  level: string;
+}
+
+export interface SnapshotItem {
+  label: string;
+  value: string;
+}
+
 export interface SiteConfig {
   author: {
     name: string;
+    shortName: string;
     handle: string;
     role: string;
     location: string;
+    availability: Record<Locale, string>;
     githubUrl: string;
+    linkedinUrl: string;
+    email: string;
   };
   seo: Record<
     Locale,
@@ -34,12 +63,51 @@ export interface SiteConfig {
     Locale,
     {
       skipToContent: string;
-      flagship: string;
-      support: string;
-      stack: string;
-      contact: string;
+      home: string;
+      projects: string;
+      about: string;
+      github: string;
       switchLangLabel: string;
-      switchLangHref: string;
+    }
+  >;
+  pages: Record<
+    Locale,
+    {
+      featuredEyebrow: string;
+      featuredTitle: string;
+      viewAllProjectsCta: string;
+      aboutCta: string;
+      caseStudyCta: string;
+      projectsPageTitle: string;
+      projectsPageLead: string;
+      filters: {
+        all: string;
+        live: string;
+        fullstack: string;
+        mobile: string;
+        vision: string;
+        web: string;
+      };
+      emptyFilter: string;
+      backToProjects: string;
+      prevProject: string;
+      nextProject: string;
+      stackLabel: string;
+      overviewLabel: string;
+      aboutPageTitle: string;
+      aboutPageLead: string;
+      experienceEyebrow: string;
+      experienceTitle: string;
+      educationEyebrow: string;
+      educationTitle: string;
+      languagesLabel: string;
+      principlesTitle: string;
+      contactTitle: string;
+      linkedinCta: string;
+      emailCta: string;
+      copyEmailCta: string;
+      copiedEmailFeedback: string;
+      releaseCta: string;
     }
   >;
   hero: Record<
@@ -53,6 +121,11 @@ export interface SiteConfig {
       metrics: MetricItem[];
     }
   >;
+  homeSnapshots: Record<Locale, SnapshotItem[]>;
+  aboutBio: Record<Locale, [string, string]>;
+  experience: Record<Locale, ExperienceItem[]>;
+  education: Record<Locale, EducationItem[]>;
+  languages: Record<Locale, LanguageItem[]>;
   sections: Record<
     Locale,
     {
@@ -82,52 +155,137 @@ export interface SiteConfig {
 
 export const SITE_CONFIG: SiteConfig = {
   author: {
-    name: 'Omar Castro González',
+    name: 'Omar Ignacio Castro González',
+    shortName: 'Omar Castro González',
     handle: 'AshCrow13',
-    role: 'Full-Stack & Software Engineer',
+    role: 'Full-Stack · Backend · DevOps & AppSec',
     location: 'Concepción, Chile',
-    githubUrl: 'https://github.com/AshCrow13'
+    availability: {
+      es: 'Concepción, Chile · Remoto (Chile / Global)',
+      en: 'Concepción, Chile · Remote (Chile / Global)'
+    },
+    githubUrl: 'https://github.com/AshCrow13',
+    linkedinUrl: 'https://www.linkedin.com/in/omar-castro-dev/',
+    email: 'oi.castro.g@hotmail.com'
   },
   seo: {
     es: {
-      title: 'Omar Castro González (AshCrow13) — Full-Stack & Software Engineer',
+      title: 'Omar Castro González (AshCrow13) — Full-Stack · Backend · DevOps',
       description:
-        'Portafolio de ingeniería de software de Omar Castro González en Concepción, Chile. Sistemas SaaS multi-tenant, apps offline-first, visión artificial industrial y extensiones Web.',
+        'Portafolio de ingeniería de software de Omar Ignacio Castro González (Concepción, Chile). Plataformas SaaS multi-tenant, apps offline-first, visión artificial, DevOps y seguridad desde el diseño.',
       ogImage: '/images/og-cover.png'
     },
     en: {
-      title: 'Omar Castro González (AshCrow13) — Full-Stack & Software Engineer',
+      title: 'Omar Castro González (AshCrow13) — Full-Stack · Backend · DevOps',
       description:
-        'Software engineering portfolio of Omar Castro González based in Concepción, Chile. Multi-tenant SaaS platforms, offline-first mobile apps, industrial computer vision, and browser extensions.',
+        'Software engineering portfolio of Omar Ignacio Castro González (Concepción, Chile). Multi-tenant SaaS platforms, offline-first mobile apps, computer vision, DevOps, and security by design.',
       ogImage: '/images/og-cover.png'
     }
   },
   nav: {
     es: {
       skipToContent: 'Saltar al contenido principal',
-      flagship: 'Proyectos Flagship',
-      support: 'Especializados',
-      stack: 'Stack & Principios',
-      contact: 'Contacto',
-      switchLangLabel: 'EN',
-      switchLangHref: '/en/'
+      home: 'Inicio',
+      projects: 'Proyectos',
+      about: 'Sobre mí',
+      github: 'GitHub',
+      switchLangLabel: 'EN'
     },
     en: {
       skipToContent: 'Skip to main content',
-      flagship: 'Flagship Projects',
-      support: 'Specialized',
-      stack: 'Stack & Principles',
-      contact: 'Contact',
-      switchLangLabel: 'ES',
-      switchLangHref: '/'
+      home: 'Home',
+      projects: 'Projects',
+      about: 'About',
+      github: 'GitHub',
+      switchLangLabel: 'ES'
+    }
+  },
+  pages: {
+    es: {
+      featuredEyebrow: 'Selección // 01–04',
+      featuredTitle: 'Proyectos Destacados',
+      viewAllProjectsCta: 'Ver los 8 proyectos y filtros',
+      aboutCta: 'Sobre mí & Trayectoria',
+      caseStudyCta: 'Ver detalle',
+      projectsPageTitle: 'Archivo de Proyectos',
+      projectsPageLead:
+        '8 repositorios curados entre plataformas SaaS, aplicaciones offline-first, visión artificial y herramientas web. Filtra por dominio o demos en vivo.',
+      filters: {
+        all: 'Todos',
+        live: 'Con Demo',
+        fullstack: 'Full-Stack',
+        mobile: 'Mobile',
+        vision: 'Visión & IA',
+        web: 'Web / Ext'
+      },
+      emptyFilter: 'No hay proyectos en esta categoría.',
+      backToProjects: 'Volver a proyectos',
+      prevProject: 'Anterior',
+      nextProject: 'Siguiente',
+      stackLabel: 'Stack técnico',
+      overviewLabel: 'Resumen',
+      aboutPageTitle: 'Sobre mí & Trayectoria',
+      aboutPageLead:
+        'Estudiante de último año de Ingeniería Civil en Informática (UBB, Concepción) en desarrollo de tesis con LLMs. Enfocado en software Full-Stack/Backend, DevOps y seguridad aplicada.',
+      experienceEyebrow: 'Trayectoria // Prácticas',
+      experienceTitle: 'Experiencia Práctica',
+      educationEyebrow: 'Formación & Tesis',
+      educationTitle: 'Educación Académica y Especialización',
+      languagesLabel: 'Idiomas',
+      principlesTitle: 'Stack & Principios',
+      contactTitle: 'Contacto directo',
+      linkedinCta: 'LinkedIn',
+      emailCta: 'Enviar correo',
+      copyEmailCta: 'Copiar correo',
+      copiedEmailFeedback: '¡Correo copiado!',
+      releaseCta: 'Release v0.3.1'
+    },
+    en: {
+      featuredEyebrow: 'Selected // 01–04',
+      featuredTitle: 'Featured Work',
+      viewAllProjectsCta: 'View all 8 projects & filters',
+      aboutCta: 'About & Experience',
+      caseStudyCta: 'Case study',
+      projectsPageTitle: 'Project Archive',
+      projectsPageLead:
+        '8 curated repositories across multi-tenant SaaS, offline-first mobile, computer vision, and web tools. Filter by domain or live demos.',
+      filters: {
+        all: 'All',
+        live: 'Live Demo',
+        fullstack: 'Full-Stack',
+        mobile: 'Mobile',
+        vision: 'Vision & AI',
+        web: 'Web / Ext'
+      },
+      emptyFilter: 'No projects match this filter.',
+      backToProjects: 'Back to projects',
+      prevProject: 'Previous',
+      nextProject: 'Next',
+      stackLabel: 'Tech Stack',
+      overviewLabel: 'Overview',
+      aboutPageTitle: 'About & Experience',
+      aboutPageLead:
+        'Final-year Computer Engineering student (UBB, Concepción) writing an LLM thesis. Focused on Full-Stack/Backend engineering, DevOps, and security by design.',
+      experienceEyebrow: 'Background // Internships',
+      experienceTitle: 'Practical Experience',
+      educationEyebrow: 'Education & Thesis',
+      educationTitle: 'Academic Background & Training',
+      languagesLabel: 'Languages',
+      principlesTitle: 'Stack & Principles',
+      contactTitle: 'Direct Contact',
+      linkedinCta: 'LinkedIn',
+      emailCta: 'Send email',
+      copyEmailCta: 'Copy email',
+      copiedEmailFeedback: 'Email copied!',
+      releaseCta: 'Release v0.3.1'
     }
   },
   hero: {
     es: {
-      badge: 'Concepción, Chile • Disponible para roles Full-Stack / Software Engineer',
-      headline: 'Construyo sistemas confiables de extremo a extremo.',
+      badge: 'Concepción, Chile · Disponible para roles Full-Stack / Backend / DevOps',
+      headline: 'Sistemas confiables, de extremo a extremo.',
       subheadline:
-        'Ingeniero de software enfocado en arquitectura TypeScript/Node.js, aplicaciones móviles offline-first y visión artificial aplicada. Diseño productos auditables, tipados y listos para producción.',
+        'Estudiante de último año de Ingeniería Civil en Informática (UBB, en tesis con LLMs). Construyo plataformas TypeScript/Node.js, apps offline-first, visión artificial y pipelines CI/CD con seguridad desde el diseño.',
       primaryCta: 'Explorar Proyectos Flagship',
       secondaryCta: 'Ver GitHub (@AshCrow13)',
       metrics: [
@@ -137,9 +295,9 @@ export const SITE_CONFIG: SiteConfig = {
           detail: '4 Flagship + 4 verticales especializadas'
         },
         {
-          value: '4 Dominios',
-          label: 'Arquitectura diversa',
-          detail: 'SaaS, Mobile Offline, Computer Vision, WebExt'
+          value: '3 Demos',
+          label: 'En vivo ($0 USD)',
+          detail: 'Muvra, NexoComanda, Servicios + Release v0.3.1'
         },
         {
           value: '100% MIT',
@@ -149,15 +307,15 @@ export const SITE_CONFIG: SiteConfig = {
         {
           value: 'ES / EN',
           label: 'Entrega bilingüe',
-          detail: 'Productos y docs orientados a equipos globales'
+          detail: '10 repositorios documentados en español e inglés'
         }
       ]
     },
     en: {
-      badge: 'Concepción, Chile • Open to Full-Stack / Software Engineer roles',
-      headline: 'I build reliable end-to-end software systems.',
+      badge: 'Concepción, Chile · Open to Full-Stack / Backend / DevOps roles',
+      headline: 'Reliable software, built end to end.',
       subheadline:
-        'Software engineer focused on TypeScript/Node.js architecture, offline-first mobile applications, and applied computer vision. I design auditable, strictly typed, production-ready products.',
+        'Final-year Computer Engineering student (UBB, LLM thesis in progress). I build TypeScript/Node.js platforms, offline-first apps, computer vision systems, and CI/CD pipelines with security by design.',
       primaryCta: 'Explore Flagship Projects',
       secondaryCta: 'View GitHub (@AshCrow13)',
       metrics: [
@@ -167,9 +325,9 @@ export const SITE_CONFIG: SiteConfig = {
           detail: '4 Flagship + 4 specialized verticals'
         },
         {
-          value: '4 Domains',
-          label: 'Broad systems depth',
-          detail: 'SaaS, Offline Mobile, Computer Vision, WebExt'
+          value: '3 Demos',
+          label: 'Live ($0 USD)',
+          detail: 'Muvra, NexoComanda, Servicios + Release v0.3.1'
         },
         {
           value: '100% MIT',
@@ -179,10 +337,148 @@ export const SITE_CONFIG: SiteConfig = {
         {
           value: 'ES / EN',
           label: 'Bilingual delivery',
-          detail: 'Products and docs built for global teams'
+          detail: '10 repositories documented in English & Spanish'
         }
       ]
     }
+  },
+  homeSnapshots: {
+    es: [
+      {
+        label: '3 prácticas reales',
+        value: 'MasterBase® · CIM Lab UBB · FIF Falabella'
+      },
+      {
+        label: 'Tesis ICINF (UBB)',
+        value: 'Traductor de SQL espacial a lenguaje natural con LLMs'
+      },
+      {
+        label: '3 demos en vivo · $0',
+        value: 'Muvra · NexoComanda · Servicios Concepción + Release v0.3.1'
+      }
+    ],
+    en: [
+      {
+        label: '3 real internships',
+        value: 'MasterBase® · CIM Lab UBB · FIF Falabella'
+      },
+      {
+        label: 'ICINF Thesis (UBB)',
+        value: 'Spatial SQL to natural language translator with LLMs'
+      },
+      {
+        label: '3 live demos · $0',
+        value: 'Muvra · NexoComanda · Servicios Concepción + Release v0.3.1'
+      }
+    ]
+  },
+  aboutBio: {
+    es: [
+      'Transité desde integraciones de robótica, sensores y visión artificial hacia la arquitectura de software full-stack, automatización y prácticas de seguridad aplicada. Me gusta que cada proyecto tenga contratos claros, datos validados en frontera y pruebas reproducibles.',
+      'Busco oportunidades como desarrollador Full-Stack, Backend o DevOps Junior (presencial en el Gran Concepción o remoto), donde pueda aportar rigor técnico, aprendizaje rápido y código mantenible desde el primer día.'
+    ],
+    en: [
+      'I transitioned from robotics, hardware integration, and computer vision into full-stack software architecture, automation, and applied AppSec. I care deeply about clear contracts, strict boundary validation, and deterministic test suites.',
+      'I am open to Junior Full-Stack, Backend, or DevOps roles (on-site in Greater Concepción or remote), contributing strong engineering fundamentals, fast iteration, and maintainable codebases from day one.'
+    ]
+  },
+  experience: {
+    es: [
+      {
+        period: 'Ene 2026 – Feb 2026',
+        role: 'Practicante de Automatización de Procesos',
+        organization: 'MasterBase® (Programa Academia)',
+        summary:
+          'Modelado de procesos empresariales y configuración de autómatas digitales en plataforma configware. Proyecto final: diseño e implementación de un mini-ERP funcional.',
+        tags: ['Configware', 'Automatización', 'Autómatas Digitales', 'Mini-ERP']
+      },
+      {
+        period: 'Sep 2024 – Mar 2025',
+        role: 'Practicante de Desarrollo y Robótica',
+        organization: 'CIM / Laboratorio de Robótica — Universidad del Bío-Bío',
+        summary:
+          'Apoyo a proyectos de tesis con app móvil Android para control robótico y monitoreo ambiental, módulos en Python e integración Arduino con sensores y actuadores (origen de visual-parts-catalog).',
+        tags: ['Android', 'Python', 'Arduino', 'Visión Artificial']
+      },
+      {
+        period: 'Mar 2023 – Jun 2023',
+        role: 'Practicante de Desarrollo de Software',
+        organization: 'FIF Falabella',
+        summary:
+          'Participación en el desarrollo de una aplicación web de pagos en entorno productivo real, pruebas de módulos backend, code reviews y trabajo bajo metodologías ágiles.',
+        tags: ['Web de Pagos', 'Backend Testing', 'Code Reviews', 'Agile']
+      }
+    ],
+    en: [
+      {
+        period: 'Jan 2026 – Feb 2026',
+        role: 'Process Automation Intern',
+        organization: 'MasterBase® (Academy Program)',
+        summary:
+          'Business process modeling and digital automata configuration on the MasterBase® configware platform. Capstone project: designed and built a functional mini-ERP.',
+        tags: ['Configware', 'Process Automation', 'Digital Automata', 'Mini-ERP']
+      },
+      {
+        period: 'Sep 2024 – Mar 2025',
+        role: 'Software & Robotics Intern',
+        organization: 'CIM / Robotics Lab — Universidad del Bío-Bío',
+        summary:
+          'Supported thesis systems by building an Android control & environmental monitoring app, Python modules, and Arduino sensor/actuator integrations (foundation for visual-parts-catalog).',
+        tags: ['Android', 'Python', 'Arduino', 'Computer Vision']
+      },
+      {
+        period: 'Mar 2023 – Jun 2023',
+        role: 'Software Engineering Intern',
+        organization: 'FIF Falabella',
+        summary:
+          'Contributed to a production web payments application, backend module testing, peer code reviews, and agile delivery workflows.',
+        tags: ['Payments Web App', 'Backend Testing', 'Code Reviews', 'Agile']
+      }
+    ]
+  },
+  education: {
+    es: [
+      {
+        period: '2020 – Presente',
+        title: 'Ingeniería Civil en Informática',
+        institution: 'Universidad del Bío-Bío · Concepción, Chile',
+        detail:
+          'Último año (en desarrollo de tesis): Prototipo traductor de SQL espacial a lenguaje natural utilizando LLMs. Formación sólida en Bases de Datos, Ingeniería de Software, Redes, Sistemas Operativos y Seguridad Informática.'
+      },
+      {
+        period: '2.º Semestre 2025',
+        title: 'DevOps Crash Course',
+        institution: 'Especialización Práctica',
+        detail:
+          'Integración y entrega continua (CI/CD), contenerización con Docker, fundamentos de orquestación con Kubernetes, automatización y despliegue reproducible.'
+      }
+    ],
+    en: [
+      {
+        period: '2020 – Present',
+        title: 'B.Sc. / Civil Engineering in Computer Science',
+        institution: 'Universidad del Bío-Bío · Concepción, Chile',
+        detail:
+          'Final year (thesis in progress): Prototype translating spatial SQL queries into natural language using LLMs. Strong foundation in Databases, Software Engineering, Networks, OS, and Cybersecurity.'
+      },
+      {
+        period: 'H2 2025',
+        title: 'DevOps Crash Course',
+        institution: 'Hands-on Specialization',
+        detail:
+          'Continuous Integration & Delivery (CI/CD), Docker containerization, Kubernetes fundamentals, automation, and reproducible deployments.'
+      }
+    ]
+  },
+  languages: {
+    es: [
+      { name: 'Español', level: 'Nativo' },
+      { name: 'Inglés', level: 'Intermedio (B1) · Documentación y código bilingüe' }
+    ],
+    en: [
+      { name: 'Spanish', level: 'Native' },
+      { name: 'English', level: 'Intermediate (B1) · Bilingual docs & codebase' }
+    ]
   },
   sections: {
     es: {
@@ -205,7 +501,7 @@ export const SITE_CONFIG: SiteConfig = {
       contactEyebrow: 'Hablemos',
       contactTitle: '¿Construimos algo sólido juntos?',
       contactDescription:
-        'Abierto a oportunidades Full-Stack, Backend/Frontend con TypeScript o proyectos de Visión Artificial aplicada.',
+        'Abierto a oportunidades Full-Stack, Backend con TypeScript/Python o roles DevOps Junior en Concepción o remoto.',
       contactGithubCta: 'GitHub (@AshCrow13)',
       footerRights: 'Todos los derechos reservados.',
       footerBuiltWith: 'Construido con Astro + Tailwind CSS v4 + TypeScript strict.'
@@ -230,7 +526,7 @@ export const SITE_CONFIG: SiteConfig = {
       contactEyebrow: 'Get in Touch',
       contactTitle: 'Let’s build something solid together.',
       contactDescription:
-        'Open to Full-Stack, TypeScript Backend/Frontend engineering roles, or applied Computer Vision projects.',
+        'Open to Full-Stack, TypeScript/Python Backend, or Junior DevOps roles in Concepción or remote.',
       contactGithubCta: 'GitHub (@AshCrow13)',
       footerRights: 'All rights reserved.',
       footerBuiltWith: 'Built with Astro + Tailwind CSS v4 + strict TypeScript.'
@@ -240,9 +536,19 @@ export const SITE_CONFIG: SiteConfig = {
     es: [
       {
         id: 'backend',
-        title: 'Backend / Arquitectura',
-        subtitle: 'APIs, colas asíncronas y modelado relacional',
-        items: ['NestJS 11', 'Express 4', 'FastAPI', 'Prisma 6 / TypeORM', 'PostgreSQL 16', 'Redis + BullMQ', 'Socket.IO', 'Zod / Joi'],
+        title: 'Backend / Arquitectura & AppSec',
+        subtitle: 'APIs, colas asíncronas, modelado relacional y seguridad',
+        items: [
+          'NestJS 11',
+          'Express 4',
+          'FastAPI',
+          'Prisma 6 / TypeORM',
+          'PostgreSQL 16',
+          'Redis + BullMQ',
+          'JWT HttpOnly / RBAC',
+          'Helmet / Rate Limit',
+          'Zod / Joi'
+        ],
         principle: 'Contratos compartidos, aislamiento multi-tenant y validación estricta en frontera.'
       },
       {
@@ -254,25 +560,35 @@ export const SITE_CONFIG: SiteConfig = {
       },
       {
         id: 'vision',
-        title: 'Visión Artificial / ML',
+        title: 'Visión Artificial / IA',
         subtitle: 'Inspección geométrica y Deep Learning explicable',
         items: ['OpenCV', 'SIFT + RANSAC', 'Hu Moments', 'TensorFlow / Keras', 'ResNet50V2', 'Grad-CAM', 'NumPy', 'Gradio'],
         principle: 'Benchmarks reproducibles bajo perturbaciones y explicabilidad visual.'
       },
       {
         id: 'quality',
-        title: 'Calidad / DevOps',
-        subtitle: 'Verificación automatizada y portabilidad',
-        items: ['Jest / Vitest', 'Pytest / node:test', 'GitHub Actions CI', 'Docker & Compose', 'Ruff / ESLint', 'MinIO / S3', 'Swagger / OpenAPI', 'Manifest V3'],
-        principle: 'Cada repositorio debe poder probarse y ejecutarse de forma determinista.'
+        title: 'DevOps / Calidad',
+        subtitle: 'Contenedores, CI/CD y verificación automatizada',
+        items: ['Docker & Compose', 'GitHub Actions CI/CD', 'Nginx', 'Linux', 'Jest / Vitest', 'Pytest / node:test', 'Ruff / ESLint', 'Swagger / OpenAPI'],
+        principle: 'Cada repositorio debe poder probarse y desplegarse de forma determinista.'
       }
     ],
     en: [
       {
         id: 'backend',
-        title: 'Backend / Architecture',
-        subtitle: 'APIs, async queues, and relational modeling',
-        items: ['NestJS 11', 'Express 4', 'FastAPI', 'Prisma 6 / TypeORM', 'PostgreSQL 16', 'Redis + BullMQ', 'Socket.IO', 'Zod / Joi'],
+        title: 'Backend / Architecture & AppSec',
+        subtitle: 'APIs, async queues, relational modeling, and security',
+        items: [
+          'NestJS 11',
+          'Express 4',
+          'FastAPI',
+          'Prisma 6 / TypeORM',
+          'PostgreSQL 16',
+          'Redis + BullMQ',
+          'JWT HttpOnly / RBAC',
+          'Helmet / Rate Limit',
+          'Zod / Joi'
+        ],
         principle: 'Shared contracts, multi-tenant isolation, and strict boundary validation.'
       },
       {
@@ -284,17 +600,17 @@ export const SITE_CONFIG: SiteConfig = {
       },
       {
         id: 'vision',
-        title: 'Computer Vision / ML',
+        title: 'Computer Vision / AI',
         subtitle: 'Geometric inspection and explainable Deep Learning',
         items: ['OpenCV', 'SIFT + RANSAC', 'Hu Moments', 'TensorFlow / Keras', 'ResNet50V2', 'Grad-CAM', 'NumPy', 'Gradio'],
         principle: 'Reproducible benchmarks under perturbations and visual explainability.'
       },
       {
         id: 'quality',
-        title: 'Quality / DevOps',
-        subtitle: 'Automated verification and portability',
-        items: ['Jest / Vitest', 'Pytest / node:test', 'GitHub Actions CI', 'Docker & Compose', 'Ruff / ESLint', 'MinIO / S3', 'Swagger / OpenAPI', 'Manifest V3'],
-        principle: 'Every repository should be deterministic to test, build, and run.'
+        title: 'DevOps / Quality',
+        subtitle: 'Containers, CI/CD, and automated verification',
+        items: ['Docker & Compose', 'GitHub Actions CI/CD', 'Nginx', 'Linux', 'Jest / Vitest', 'Pytest / node:test', 'Ruff / ESLint', 'Swagger / OpenAPI'],
+        principle: 'Every repository should be deterministic to test, build, and deploy.'
       }
     ]
   }
